@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "./assets/sol-express-logo.png",
+  logoUrl: "./assets/xtatura-logo.png",
 };

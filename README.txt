@@ -1,15 +1,17 @@
-SOL EXPRESS — LANDING PAGE
+XTATURA — SITE PRINCIPAL E ASSOCIADOS SOL EXPRESS
 
-Conteúdo:
-- index.html: página responsiva pronta para publicação.
-- assets/sol-express-logo.png: logótipo recortado da imagem enviada.
-- assets/mascote-sol-express.jpg: imagem da mascote recortada da captura enviada.
+Estrutura publicada no projecto existente:
+- index.html: homepage minimalista da Xtatura.
+- associadossolexpress/index.html: área Sol Express preservada dentro do mesmo domínio.
+- assets/xtatura-logo.png: logótipo oficial da Xtatura.
+- assets/sol-express-logo.png: logótipo oficial da Sol Express.
+- assets/mascote-sol-express.jpg: mascote Heatty da Sol Express.
 
-Como usar:
-1. Extrair o ZIP.
-2. Publicar a pasta num alojamento estático (ou importar os ficheiros no Manus).
-3. O botão WhatsApp abre uma conversa com +244 934 261 459.
+Rotas:
+- https://xtatura.vercel.app/
+- https://xtatura.vercel.app/associadossolexpress
 
-Nota importante:
-O número fornecido abre uma conversa WhatsApp, não adiciona automaticamente a pessoa a um grupo.
-Para entrada directa num grupo, substituir os links wa.me no index.html pelo link de convite do grupo.
+Build:
+1. npm run build
+2. O build gera dist/ com a homepage, a rota dos associados, os manifests e os assets locais.
+3. O projecto é publicado no projecto Vercel existente e sincronizado com o GitHub xtatura-coder/Xtatura.

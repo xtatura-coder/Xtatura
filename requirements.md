@@ -1,23 +1,30 @@
-# Requisitos — Sol Express
+# Requisitos — Site Xtatura
 
-## Objectivo
-Captar pessoas interessadas em revender produtos da Sol Express sem comprar ou manter stock, encaminhando-as rapidamente para uma conversa no WhatsApp.
+## Estrutura
 
-## Conteúdo obrigatório
-- Headline: “Vende mais. Sem ter stock.”
-- Texto introdutório sobre aceder a produtos de lojas já presentes na Sol Express e revender sem comprar mercadoria antecipadamente ou guardar stock.
-- Três benefícios: produtos de lojas parceiras; possibilidade de revender sem comprar stock antecipadamente; liberdade para escolher produtos a divulgar.
-- Chamada final: “A tua próxima venda pode começar aqui.”
-- CTA principal e fixo em mobile: “QUERO COMEÇAR A VENDER”.
+- Um único domínio: `https://xtatura.vercel.app`.
+- Homepage `/`: Xtatura, marca pessoal do empreendedor digital.
+- Rota `/associadossolexpress`: Sol Express, com identidade e conteúdo próprios preservados.
+- Não criar um segundo projecto nem misturar as duas identidades.
 
-## Contacto
-- WhatsApp: +244 934 261 459.
-- Link directo: `https://wa.me/244934261459?text=...`.
-- A mensagem inicial deve mencionar o interesse em revender na Sol Express.
-- O contacto WhatsApp deve estar visível no topo e no final da página.
+## Homepage Xtatura
 
-## Identidade e experiência
-- Preservar o logótipo oficial e a mascote Heatty fornecidos no ZIP.
-- Amarelo dominante, preto para contraste e branco para equilíbrio.
-- Mobile-first, rápido, sem menu, formulário ou promessas financeiras.
-- Compatível com mobile e desktop, com imagens e links funcionais.
+- Utilizar o logótipo oficial enviado.
+- Design extremamente limpo, minimalista, moderno e profissional.
+- Pouco texto, boa tipografia, espaços amplos e carregamento rápido.
+- Apresentar o proprietário como empreendedor digital e fundador de vários projectos no mercado angolano.
+- Não apresentar mascote, cores, textos ou CTAs comerciais da Sol Express na homepage.
+- Preparar a estrutura para futuras rotas sem inventar páginas ou conteúdos.
+
+## Área Sol Express
+
+- Preservar integralmente a página existente em `/associadossolexpress`.
+- Manter logótipo, cores, design, conteúdos, mascote, CTAs WhatsApp e integração actual.
+- Não redesenhar ou eliminar elementos desta área sem instrução específica.
+
+## Qualidade e entrega
+
+- Testar as duas rotas em desktop e mobile.
+- Confirmar que os assets locais carregam e que as rotas devolvem conteúdo correcto.
+- Sincronizar com o GitHub e publicar no projecto Vercel existente.
+- Confirmar visualmente a produção, não apenas através de HTTP 200.

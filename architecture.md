@@ -1,18 +1,30 @@
-# Arquitectura e design — Sol Express
+# Arquitectura e design — Xtatura
 
-## Arquitectura
-Landing page estática de uma única rota (`/`), sem servidor, base de dados, autenticação ou dependências de runtime. O HTML serve directamente o conteúdo e os assets locais; todos os CTAs são links `wa.me` com mensagem pré-preenchida.
+## Estrutura do site
 
-## Direcção visual aprovada
-- **Movimento:** minimalismo editorial de marca com energia de campanha comercial.
-- **Princípios:** proposta de valor imediata; contraste alto; leitura em blocos curtos; conversão sem fricção.
-- **Filosofia de cor:** o amarelo Sol Express cria energia e reconhecimento; o preto ancora a mensagem e dá peso premium; o branco deixa a página respirar.
-- **Paradigma de layout:** hero assimétrico com copy dominante e mascote como ponto focal, seguido de uma faixa curta de benefícios e CTA final.
-- **Elementos assinatura:** pílula preta de contexto, cartões numerados com acento amarelo e barra WhatsApp fixa em mobile.
-- **Interacção:** CTAs grandes, directos e repetidos em posições naturais; sem menus ou etapas intermédias.
-- **Animação:** apenas transições subtis no hover/focus, sem movimento pesado que prejudique carregamento ou acessibilidade.
-- **Tipografia:** system sans forte, com hierarquia marcada e headlines apertadas; evita dependência externa de fontes para manter velocidade.
-- **Essência da marca:** uma porta de entrada simples para começar a divulgar produtos de lojas parceiras sem stock próprio. Directa, prática, enérgica.
-- **Tom:** confiante e próximo; frases curtas e orientadas à acção. Ex.: “Vende mais. Sem ter stock.” e “A tua próxima venda pode começar aqui.”
-- **Wordmark/logótipo:** o ficheiro oficial fornecido é usado sem alterações.
-- **Cor proprietária:** amarelo Sol Express `#FFC400`.
+O projecto é um único site estático, publicado em `https://xtatura.vercel.app` e sincronizado com o repositório `xtatura-coder/Xtatura`.
+
+- `/`: homepage da marca pessoal Xtatura.
+- `/associadossolexpress`: página Sol Express preservada, com identidade, conteúdo, assets e CTAs próprios.
+- Não existe backend, base de dados, autenticação ou dependência de runtime.
+- Cada rota é um ficheiro HTML independente e pode ser aberta directamente, actualizada e partilhada.
+
+## Homepage Xtatura
+
+A homepage usa o logótipo oficial enviado, fundo branco, tipografia de sistema, contraste em castanho escuro e espaços amplos. A mensagem é curta e directa: empreendedor digital, fundador de projectos e parceiro de crescimento no mercado angolano.
+
+Princípios:
+- minimalismo editorial;
+- hierarquia tipográfica forte;
+- poucos elementos e pouca carga visual;
+- carregamento rápido, sem fontes externas;
+- layout responsivo para telemóvel e computador;
+- ligação directa para a área de associados.
+
+## Área Sol Express
+
+A rota `/associadossolexpress` conserva a landing page Sol Express existente: amarelo, preto e branco, logótipo oficial, mascote Heatty, benefícios, CTAs WhatsApp e comportamento mobile-first. A homepage Xtatura não reutiliza conteúdos ou elementos visuais Sol Express.
+
+## Publicação
+
+O projecto Vercel existente `xtatura` serve o repositório GitHub `xtatura-coder/Xtatura`. O build estático inclui a homepage, a rota dos associados, os manifests e os assets locais.
