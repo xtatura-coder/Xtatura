@@ -1,0 +1,8 @@
+{
+  "name": "sol-express-landing",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "rm -rf dist && mkdir -p dist && cp index.html manus-routes.json dist/ && cp -R assets dist/assets"
+  }
+}
