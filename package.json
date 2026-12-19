@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html manus-routes.json dist/ && cp -R assets dist/assets"
+    "build": "rm -rf dist && mkdir -p dist && cp index.html manus-routes.json dist/ && cp -R assets dist/assets && mkdir -p dist/associadossolexpress && cp associadossolexpress/index.html dist/associadossolexpress/index.html"
   }
 }
