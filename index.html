@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffc400">
+  <meta name="description" content="Acede a produtos de lojas que já estão na Sol Express e começa a revender sem comprar ou guardar stock.">
+  <meta property="og:title" content="Vende mais. Sem ter stock. | Sol Express">
+  <meta property="og:description" content="Começa a revender produtos da Sol Express sem comprar mercadoria antecipadamente ou guardar stock.">
+  <meta property="og:type" content="website">
+  <title>Vende mais. Sem ter stock. | Sol Express</title>
+  <style>
+    :root { --yellow:#ffc400; --ink:#111; --muted:#5c5c5c; --line:#e9e9e9; --white:#fff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--white); color:var(--ink); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    .wrap { width:min(1080px,92%); margin:0 auto; }
+    header { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .logo { display:block; width:186px; height:auto; }
+    .top-contact { display:inline-flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; font-size:12px; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+    .wa-dot { width:23px; height:23px; display:grid; place-items:center; border-radius:50%; background:var(--ink); color:var(--yellow); font-size:12px; }
+    main { padding:18px 0 66px; }
+    .hero { position:relative; overflow:hidden; display:grid; grid-template-columns:1.02fr .98fr; min-height:500px; border-radius:30px; background:var(--yellow); }
+    .hero::before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 15% 15%,rgba(255,255,255,.45),transparent 33%),repeating-conic-gradient(from 8deg at 76% 42%,rgba(255,255,255,.12) 0deg 9deg,transparent 9deg 19deg); }
+    .copy { position:relative; z-index:1; align-self:center; padding:clamp(32px,5vw,66px); }
+    .eyebrow { display:inline-block; padding:9px 13px; border-radius:99px; background:var(--ink); color:var(--white); font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    h1 { max-width:560px; margin:22px 0 18px; font-size:clamp(42px,5.6vw,68px); line-height:.98; letter-spacing:-.065em; }
+    h1 span { display:block; }
+    .intro { max-width:490px; margin:0 0 27px; color:#252525; font-size:clamp(15px,1.7vw,18px); line-height:1.58; }
+    .cta { display:inline-flex; min-height:56px; align-items:center; justify-content:center; padding:16px 22px; border:2px solid var(--ink); border-radius:12px; background:var(--ink); color:var(--white); text-decoration:none; font-size:13px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; transition:transform .18s ease,background .18s ease; }
+    .cta:hover,.cta:focus-visible { background:#2c2c2c; transform:translateY(-2px); }
+    .cta:focus-visible,.top-contact:focus-visible { outline:3px solid var(--white); outline-offset:3px; }
+    .note { margin:11px 0 0; color:#3b3b3b; font-size:11px; }
+    .visual { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:center; min-height:500px; padding:20px 16px 0; }
+    .visual img { display:block; width:100%; height:100%; max-height:500px; object-fit:contain; object-position:center bottom; mix-blend-mode:multiply; }
+    .benefits { padding:48px 0 8px; }
+    .section-kicker { margin:0 0 8px; color:var(--muted); font-size:11px; font-weight:900; letter-spacing:.13em; text-align:center; text-transform:uppercase; }
+    .benefits h2,.closing h2 { margin:0; text-align:center; letter-spacing:-.045em; }
+    .benefits h2 { font-size:clamp(25px,3.2vw,36px); }
+    .benefit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px; }
+    .benefit { padding:23px 20px; border:1px solid var(--line); border-radius:17px; background:var(--white); }
+    .number { display:grid; width:31px; height:31px; place-items:center; margin-bottom:16px; border-radius:50%; background:var(--yellow); font-size:13px; font-weight:900; }
+    .benefit strong { display:block; margin-bottom:7px; font-size:15px; }
+    .benefit p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .closing { padding:60px 18px 14px; text-align:center; }
+    .closing h2 { font-size:clamp(28px,4vw,43px); }
+    .closing p { max-width:490px; margin:13px auto 23px; color:var(--muted); font-size:14px; line-height:1.6; }
+    footer { padding:23px 0 30px; border-top:1px solid var(--line); color:#777; font-size:11px; text-align:center; }
+    .float { display:none; }
+    @media (max-width:760px) {
+      .wrap { width:min(100% - 28px,560px); }
+      header { min-height:72px; }
+      .logo { width:145px; }
+      .top-contact { font-size:10px; letter-spacing:0; }
+      .top-contact .wa-dot { width:21px; height:21px; font-size:11px; }
+      main { padding:10px 0 44px; }
+      .hero { grid-template-columns:1fr; min-height:0; border-radius:23px; }
+      .copy { padding:30px 25px 9px; }
+      h1 { margin:18px 0 15px; font-size:clamp(41px,12vw,57px); }
+      .intro { font-size:15px; line-height:1.55; }
+      .visual { min-height:278px; height:278px; padding:0 10px; }
+      .visual img { max-height:310px; object-position:center 38%; }
+      .benefits { padding-top:37px; }
+      .benefits h2 { font-size:27px; }
+      .benefit-grid { grid-template-columns:1fr; gap:10px; margin-top:19px; }
+      .benefit { display:flex; gap:13px; align-items:flex-start; padding:16px; }
+      .number { flex:0 0 31px; margin:0; }
+      .benefit strong { margin-bottom:4px; }
+      .closing { padding-top:42px; }
+      .closing h2 { font-size:31px; }
+      .float { position:fixed; z-index:5; right:4%; bottom:12px; left:4%; display:flex; width:92%; box-shadow:0 8px 30px rgba(0,0,0,.2); }
+      footer { padding-bottom:91px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/" aria-label="Sol Express — início"><img class="logo" src="assets/sol-express-logo.png" alt="Sol Express"></a>
+      <a class="top-contact" href="https://wa.me/244934261459?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20revender%20na%20Sol%20Express." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Sol Express no WhatsApp: +244 934 261 459"><span class="wa-dot">↗</span><span>+244 934 261 459</span></a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="copy">
+          <span class="eyebrow">Revenda na Sol Express</span>
+          <h1 id="headline">Vende mais.<span>Sem ter stock.</span></h1>
+          <p class="intro">Acede a produtos de lojas que já estão na Sol Express e começa a revender sem precisares de comprar mercadoria antecipadamente ou guardar stock.</p>
+          <a class="cta" href="https://wa.me/244934261459?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20revender%20na%20Sol%20Express.%20Quero%20saber%20como%20come%C3%A7ar." target="_blank" rel="noopener noreferrer">Quero começar a vender</a>
+          <p class="note">Fala directamente connosco pelo WhatsApp.</p>
+        </div>
+        <div class="visual"><img src="assets/mascote-sol-express.jpg" alt="Mascote Heatty da Sol Express com produtos"></div>
+      </section>
+      <section class="benefits" aria-labelledby="benefits-title">
+        <p class="section-kicker">Uma forma simples de começar</p>
+        <h2 id="benefits-title">Escolhe como queres vender.</h2>
+        <div class="benefit-grid">
+          <article class="benefit"><span class="number">1</span><div><strong>Produtos de lojas parceiras</strong><p>Acede a produtos de lojas que já fazem parte da Sol Express.</p></div></article>
+          <article class="benefit"><span class="number">2</span><div><strong>Sem comprar stock antecipadamente</strong><p>Começa a divulgar sem comprar mercadoria ou guardar stock.</p></div></article>
+          <article class="benefit"><span class="number">3</span><div><strong>Liberdade para escolher</strong><p>Selecciona os produtos que queres apresentar aos teus clientes.</p></div></article>
+        </div>
+      </section>
+      <section class="closing" aria-labelledby="closing-title">
+        <h2 id="closing-title">A tua próxima venda pode começar aqui.</h2>
+        <p>Entra em contacto pelo WhatsApp e recebe as orientações para começar a revender na Sol Express.</p>
+        <a class="cta" href="https://wa.me/244934261459?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20revender%20na%20Sol%20Express.%20Quero%20saber%20como%20come%C3%A7ar." target="_blank" rel="noopener noreferrer">Quero começar a vender</a>
+        <p class="note">WhatsApp: +244 934 261 459</p>
+      </section>
+    </main>
+    <footer>© Sol Express. Onde o sol nasce, as oportunidades crescem.</footer>
+  </div>
+  <a class="cta float" href="https://wa.me/244934261459?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20revender%20na%20Sol%20Express.%20Quero%20saber%20como%20come%C3%A7ar." target="_blank" rel="noopener noreferrer">Quero começar a vender</a>
+</body>
+</html>
