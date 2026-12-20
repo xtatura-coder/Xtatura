@@ -1,1 +1,1 @@
-{"routes":[{"path":"/","title":"Xtatura — Empreendedor digital"},{"path":"/associadossolexpress","title":"Associados Sol Express"}]}
+{"routes":[{"path":"/","title":"Xtatura — Empreendedor digital"},{"path":"/associados","title":"Associados — Xtatura"},{"path":"/associados/solexpress","title":"Associados Sol Express"},{"path":"/associadossolexpress","title":"Associados Sol Express — redireccionamento"}]}

@@ -16,6 +16,22 @@
     {
       "src": "associadossolexpress/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "associados/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/associadossolexpress",
+      "destination": "/associados/solexpress",
+      "permanent": true
+    },
+    {
+      "source": "/associadossolexpress/",
+      "destination": "/associados/solexpress",
+      "permanent": true
     }
   ],
   "routes": [
