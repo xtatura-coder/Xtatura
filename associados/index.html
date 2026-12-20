@@ -1,19 +1,69 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-AO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Programas de associados Xtatura.">
+  <meta name="description" content="Explora o programa de associados da Xtatura e conhece a oportunidade de revenda da Sol Express.">
+  <meta name="keywords" content="Xtatura, associados, Sol Express, revenda, Angola">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Xtatura">
+  <meta property="og:title" content="Associados — Xtatura">
+  <meta property="og:description" content="Conhece os programas de associados e escolhe a oportunidade que faz sentido para ti.">
+  <meta property="og:url" content="https://xtatura.vercel.app/associados">
+  <meta property="og:image" content="https://xtatura.vercel.app/assets/xtatura-retrato.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Associados — Xtatura">
+  <meta name="twitter:description" content="Conhece os programas de associados e escolhe a oportunidade que faz sentido para ti.">
+  <meta name="twitter:image" content="https://xtatura.vercel.app/assets/xtatura-retrato.jpg">
+  <link rel="canonical" href="https://xtatura.vercel.app/associados">
+  <link rel="icon" type="image/png" href="/assets/xtatura-logo-transparent.png">
   <title>Associados — Xtatura</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('xtatura-site-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  <link rel="stylesheet" href="/assets/site-tools.css">
+  <script defer src="/assets/qrcode-generator.js"></script>
+  <script defer src="/assets/site-tools.js"></script>
   <style>
-    :root { --black:#050505; --white:#f7f5f2; --muted:#aaa49e; --brown:#8b5a3c; --line:#282522; }
-    * { box-sizing:border-box; } body { margin:0; min-height:100vh; background:var(--black); color:var(--white); font-family:Inter,ui-sans-serif,system-ui,sans-serif; } a { color:inherit; }
-    .shell { width:min(960px,calc(100% - 40px)); min-height:100vh; margin:0 auto; display:flex; flex-direction:column; } header { display:flex; justify-content:space-between; align-items:center; min-height:86px; border-bottom:1px solid var(--line); } .mark { font-size:11px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; } header a { color:var(--muted); font-size:12px; text-decoration:none; }
-    main { flex:1; padding:90px 0; } .eyebrow { color:var(--brown); font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; } h1 { max-width:700px; margin:20px 0; font-size:clamp(44px,8vw,86px); line-height:.95; letter-spacing:-.08em; } .intro { max-width:560px; color:var(--muted); font-size:18px; line-height:1.55; }
-    .program { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-top:70px; padding:30px; border:1px solid var(--line); background:#0d0d0d; } .program h2 { margin:0 0 10px; color:var(--white); font-size:28px; } .program p { max-width:500px; margin:0; color:var(--muted); font-size:14px; line-height:1.6; } .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:0 20px; border:1px solid var(--brown); border-radius:999px; background:var(--brown); color:var(--white); font-size:12px; font-weight:850; text-decoration:none; white-space:nowrap; }
-    footer { padding:24px 0 30px; border-top:1px solid var(--line); color:#706b66; font-size:11px; } @media(max-width:650px) { .shell { width:min(100% - 28px,560px); } main { padding:64px 0; } header { min-height:72px; } .program { display:grid; align-items:start; margin-top:48px; padding:24px; } .button { width:100%; } }
+    :root { --black:#050505; --black-2:#0d0d0d; --white:#f7f5f2; --muted:#aaa49e; --brown:#8b5a3c; --line:#282522; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:var(--black); color:var(--white); font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
+    a { color:inherit; }
+    .shell { width:min(960px,calc(100% - 40px)); min-height:100vh; margin:0 auto; display:flex; flex-direction:column; }
+    header { display:flex; justify-content:space-between; align-items:center; min-height:86px; border-bottom:1px solid var(--line); }
+    .mark { font-size:11px; font-weight:900; letter-spacing:.22em; text-transform:uppercase; }
+    header > a { color:var(--muted); font-size:12px; text-decoration:none; }
+    main { flex:1; padding:90px 0; }
+    .eyebrow { color:var(--brown); font-size:10px; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { max-width:700px; margin:20px 0; font-size:clamp(44px,8vw,86px); line-height:.95; letter-spacing:-.08em; }
+    .intro { max-width:560px; color:var(--muted); font-size:18px; line-height:1.55; }
+    .program { display:flex; justify-content:space-between; align-items:end; gap:30px; margin-top:70px; padding:30px; border:1px solid var(--line); background:var(--black-2); }
+    .program h2 { margin:0 0 10px; color:var(--white); font-size:28px; }
+    .program p { max-width:500px; margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
+    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:0 20px; border:1px solid var(--brown); border-radius:999px; background:var(--brown); color:var(--white); font-size:12px; font-weight:850; text-decoration:none; white-space:nowrap; }
+    footer { padding:24px 0 30px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+    @media(max-width:650px) {
+      .shell { width:min(100% - 28px,560px); }
+      main { padding:64px 0; }
+      header { min-height:72px; }
+      .program { display:grid; align-items:start; margin-top:48px; padding:24px; }
+      .button { width:100%; }
+    }
   </style>
 </head>
-<body><div class="shell"><header><span class="mark">Xtatura</span><a href="/">← Voltar à homepage</a></header><main><p class="eyebrow">Programas de associados</p><h1>Entra nos projectos.</h1><p class="intro">Conhece as oportunidades disponíveis no universo Xtatura e escolhe o programa que faz sentido para ti.</p><article class="program"><div><h2>Sol Express</h2><p>Uma oportunidade para começar a revender produtos sem comprar ou guardar stock.</p></div><a class="button" href="/associados/solexpress">Conhecer Sol Express</a></article></main><footer>© Xtatura</footer></div><script type="module" src="../assets/supabase-client.js"></script></body>
+<body data-site="xtatura">
+  <div class="shell">
+    <header><span class="mark">Xtatura</span><a href="/">← Voltar à homepage</a></header>
+    <main>
+      <p class="eyebrow">Programas de associados</p>
+      <h1>Entra nos projectos.</h1>
+      <p class="intro">Conhece as oportunidades disponíveis no universo Xtatura e escolhe o programa que faz sentido para ti.</p>
+      <article class="program">
+        <div><h2>Sol Express</h2><p>Uma oportunidade para começar a revender produtos sem comprar ou guardar stock.</p></div>
+        <a class="button" href="/associados/solexpress">Conhecer Sol Express</a>
+      </article>
+    </main>
+    <footer>© Xtatura</footer>
+  </div>
+  <script type="module" src="../assets/supabase-client.js"></script>
+</body>
 </html>
