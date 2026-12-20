@@ -40,6 +40,10 @@
     .program h2 { margin:0 0 10px; color:var(--white); font-size:28px; }
     .program p { max-width:500px; margin:0; color:var(--muted); font-size:14px; line-height:1.6; }
     .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:0 20px; border:1px solid var(--brown); border-radius:999px; background:var(--brown); color:var(--white); font-size:12px; font-weight:850; text-decoration:none; white-space:nowrap; }
+    .group-invite { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:16px; padding:24px 30px; border:1px solid var(--line); background:var(--black-2); }
+    .group-invite h2 { margin:0 0 8px; color:var(--white); font-size:20px; }
+    .group-invite p { margin:0; color:var(--muted); font-size:13px; line-height:1.55; }
+    .group-invite .button { background:transparent; }
     footer { padding:24px 0 30px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
     @media(max-width:650px) {
       .shell { width:min(100% - 28px,560px); }
@@ -47,6 +51,7 @@
       header { min-height:72px; }
       .program { display:grid; align-items:start; margin-top:48px; padding:24px; }
       .button { width:100%; }
+      .group-invite { display:grid; gap:18px; padding:24px; }
     }
   </style>
 </head>
@@ -61,6 +66,10 @@
         <div><h2>Sol Express</h2><p>Uma oportunidade para começar a revender produtos sem comprar ou guardar stock.</p></div>
         <a class="button" href="/associados/solexpress">Conhecer Sol Express</a>
       </article>
+      <section class="group-invite" aria-labelledby="group-invite-title">
+        <div><h2 id="group-invite-title">Grupo de associados</h2><p>Entra no grupo para te juntares à comunidade de associados.</p></div>
+        <a class="button" href="https://chat.whatsapp.com/Dp24mQr2Nre7Awa9qGmLfc?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Entrar no grupo de associados</a>
+      </section>
     </main>
     <footer>© Xtatura</footer>
   </div>
