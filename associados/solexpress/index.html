@@ -30,8 +30,7 @@
     a { color:inherit; }
     .shell { width:min(980px,calc(100% - 32px)); min-height:100vh; margin:0 auto; display:flex; flex-direction:column; }
     header { padding:24px 0 18px; text-align:center; }
-    .logo { display:flex; width:fit-content; max-width:90%; align-items:center; justify-content:center; gap:10px; margin:0 auto; color:var(--white); font-size:clamp(28px,5vw,38px); font-weight:900; font-style:italic; letter-spacing:-.07em; line-height:1; text-decoration:none; }
-    .logo svg { width:36px; height:36px; flex:none; fill:none; stroke:var(--yellow); stroke-width:2.6; stroke-linecap:round; }
+    .logo { display:block; width:min(216px,80%); height:auto; margin:0 auto; }
     .phone { margin:12px 0 0; color:var(--white); font-size:13px; font-weight:800; letter-spacing:.08em; }
     .back { position:absolute; top:24px; left:20px; color:var(--muted); font-size:11px; text-decoration:none; }
     main { flex:1; padding:44px 0 70px; }
@@ -66,7 +65,7 @@
   <div class="shell">
     <header>
       <a class="back" href="/associados">← Associados</a>
-      <div class="logo" role="img" aria-label="Sol Express"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9"/><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9.2 9.2l4.3 4.3M34.5 34.5l4.3 4.3M38.8 9.2l-4.3 4.3M13.5 34.5l-4.3 4.3"/></svg><span>Sol Express</span></div>
+      <img class="logo" src="../../assets/sol-express-logo-official.png" width="216" height="64" alt="Logótipo Sol Express">
       <p class="phone">+244 934 261 459</p>
     </header>
     <main>
