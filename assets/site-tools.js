@@ -22,12 +22,27 @@
 
   const header = document.querySelector('header');
   if (header) {
+    const isHome = page.dataset.homeMenu === 'true';
+    const homeNavigation = isHome ? `
+          <nav class="home-menu-links" aria-label="Secções e páginas">
+            <a href="/#sobre">Sobre mim</a>
+            <a href="/#perspectiva">Perspectiva</a>
+            <a href="/projectos">Projectos</a>
+            <a href="/#presenca">Onde partilho ideias</a>
+            <a href="/associados">Associados</a>
+            <a href="/associados/solexpress">Associados Sol Express</a>
+          </nav>
+          <div class="site-tool-divider"></div>` : '';
+    const menuIcon = isHome
+      ? '<span class="home-menu-mark" aria-hidden="true"><i></i><i></i></span>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>';
     header.insertAdjacentHTML('beforeend', `
       <details class="site-tools">
-        <summary aria-label="Abrir ferramentas do site" title="Menu do site">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>
+        <summary aria-label="${isHome ? 'Abrir menu principal' : 'Abrir ferramentas do site'}" title="${isHome ? 'Menu principal' : 'Menu do site'}">
+          ${menuIcon}
         </summary>
         <div class="site-tools-panel" aria-label="Preferências e ferramentas">
+          ${homeNavigation}
           <div class="site-tool-row">
             <svg class="site-tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.7 8.7 0 1 0 20.2 15.4Z"/></svg>
             <span class="site-tool-row-label">Mudar modo</span>
@@ -72,6 +87,7 @@
     </dialog>`);
 
   const menu = document.querySelector('.site-tools');
+  document.querySelectorAll('.home-menu-links a').forEach(link => link.addEventListener('click', () => { if (menu) menu.open = false; }));
   const themeSwitch = document.querySelector('[data-theme-switch]');
   const notificationsSwitch = document.querySelector('[data-notifications-switch]');
   const settingsFeedback = document.querySelector('[data-settings-feedback]');
@@ -250,7 +266,27 @@
 
   updateTheme(false);
   updateNotifications(false);
-  const revealTargets = [...document.querySelectorAll('h1,h2,.project,.metric,.program,.benefit,.button,.whatsapp')];
+  const portrait = document.querySelector('.portrait-parallax');
+  if (portrait && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let parallaxQueued = false;
+    const updatePortraitParallax = () => {
+      if (parallaxQueued) return;
+      parallaxQueued = true;
+      requestAnimationFrame(() => {
+        const rect = portrait.getBoundingClientRect();
+        const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
+        const shift = Math.max(-14, Math.min(14, -centerOffset * 0.028));
+        portrait.style.setProperty('--portrait-parallax', `${shift.toFixed(2)}px`);
+        parallaxQueued = false;
+      });
+    };
+    window.addEventListener('scroll', updatePortraitParallax, { passive: true });
+    window.addEventListener('resize', updatePortraitParallax);
+    updatePortraitParallax();
+  }
+
+  const revealTargets = [...document.querySelectorAll('h1,h2,.project,.metric,.program,.benefit,.button,.whatsapp')]
+    .filter(element => !(page.dataset.homeMenu === 'true' && element.matches('.home-hero h1')));
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     revealTargets.forEach(element => {
       element.classList.add('site-reveal');
