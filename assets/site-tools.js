@@ -29,8 +29,10 @@
             <a href="/#perspectiva">Perspectiva</a>
             <a href="/projectos">Projectos</a>
             <a href="/#presenca">Onde partilho ideias</a>
-            <a href="/associados">Associados</a>
-            <a href="/associados/solexpress">Associados Sol Express</a>
+            <div class="home-menu-group">
+              <a href="/associados">Associados</a>
+              <a class="home-menu-subitem" href="/associados/solexpress" aria-label="Programa de associados Sol Express">Associados Sol Express</a>
+            </div>
           </nav>
           <div class="site-tool-divider"></div>` : '';
     const menuIcon = isHome
@@ -53,7 +55,7 @@
             <span class="site-tool-row-label">Notificações do site</span>
             <button class="site-switch" type="button" role="switch" aria-label="Guardar preferência de notificações do site" data-notifications-switch></button>
           </div>
-          <p class="site-menu-note">A preferência fica guardada neste dispositivo. Não solicita permissão de notificações ao navegador.</p>
+          <p class="site-menu-note">Preferências guardadas neste dispositivo.</p>
           <p class="site-menu-feedback" data-settings-feedback role="status" aria-live="polite"></p>
           <div class="site-tool-divider"></div>
           <button class="site-menu-action" type="button" data-open-share>Partilhar site</button>
@@ -165,7 +167,7 @@
   async function sharePage() {
     const url = officialUrl();
     if (!navigator.share) {
-      announce(shareFeedback, 'A partilha nativa não está disponível neste navegador. Usa “Copiar link”.', 'error');
+      announce(shareFeedback, 'A partilha nativa não está disponível neste navegador. Copie o link.', 'error');
       return;
     }
     try {
@@ -173,12 +175,12 @@
       announce(shareFeedback, 'Partilha concluída.', 'success');
     } catch (error) {
       if (error?.name === 'AbortError') announce(shareFeedback, 'Partilha cancelada.', '');
-      else announce(shareFeedback, 'Não foi possível partilhar. Tenta copiar o link.', 'error');
+      else announce(shareFeedback, 'Não foi possível partilhar. Copie o link.', 'error');
     }
   }
   function drawQr() {
     if (!qrCanvas) throw new Error('Não foi possível abrir a área de QR Code.');
-    if (typeof window.qrcode !== 'function') throw new Error('O gerador QR local não carregou. Actualiza a página e tenta novamente.');
+    if (typeof window.qrcode !== 'function') throw new Error('O gerador QR local não carregou. Recarregue a página e tente novamente.');
     const url = officialUrl();
     const qr = window.qrcode(0, 'M');
     qr.addData(url, 'Byte');
@@ -250,7 +252,7 @@
         }
       }
       if (navigator.share) {
-        await navigator.share({ title: siteTitle, text: 'Abre o site Xtatura:', url: officialUrl() });
+        await navigator.share({ title: siteTitle, text: 'Aceda ao site Xtatura:', url: officialUrl() });
         announce(qrFeedback, 'Link oficial partilhado. Este navegador não permitiu anexar a imagem PNG.', 'success');
       } else {
         await copyText(officialUrl());

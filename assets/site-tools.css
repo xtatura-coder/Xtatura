@@ -89,6 +89,8 @@ body[data-home-menu="true"] .site-tools summary:focus-visible { outline:2px soli
 .home-menu-links { display:grid; gap:2px; margin:0 0 7px; }
 .home-menu-links a { display:flex; min-height:42px; align-items:center; padding:8px 10px; border-radius:9px; color:var(--white); font-size:13px; text-decoration:none; }
 .home-menu-links a:hover,.home-menu-links a:focus-visible { background:var(--black); outline:1px solid var(--site-accent); outline-offset:0; }
+.home-menu-group { display:grid; gap:0; }
+.home-menu-group .home-menu-subitem { min-height:38px; margin-left:12px; padding-left:20px; border-left:1px solid var(--line); color:var(--muted); font-size:12px; }
 @media (prefers-reduced-motion:reduce) {
   body[data-home-menu="true"] .home-menu-mark i { transition:none; }
 }
