@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Ideias não ficam no papel. Algumas ganham forma e tornam-se projectos reais com impacto.">
+  <meta name="description" content="Aguiador digital: transformo ideias em projectos que começam a pagar.">
   <meta name="keywords" content="Xtatura, projectos, ideias, conteúdos, criatividade">
-  <meta property="og:title" content="Xtatura — Ideias em prática.">
-  <meta property="og:description" content="Ideias não ficam no papel. Algumas ganham forma e tornam-se projectos reais com impacto.">
+  <meta property="og:title" content="Aguiador digital — Xtatura">
+  <meta property="og:description" content="Criar muitas ideias é gato. Eu toco a voar até começar a pagar.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Xtatura">
   <meta property="og:url" content="https://xtatura.vercel.app/">
   <meta property="og:image" content="https://xtatura.vercel.app/assets/xtatura-editorial-portrait.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Xtatura — Ideias em prática.">
-  <meta name="twitter:description" content="Ideias não ficam no papel. Algumas ganham forma e tornam-se projectos reais com impacto.">
+  <meta name="twitter:title" content="Aguiador digital — Xtatura">
+  <meta name="twitter:description" content="Criar muitas ideias é gato. Eu toco a voar até começar a pagar.">
   <meta name="twitter:image" content="https://xtatura.vercel.app/assets/xtatura-editorial-portrait.jpg">
   <link rel="canonical" href="https://xtatura.vercel.app/">
   <link rel="icon" type="image/png" href="/assets/xtatura-logo-transparent.png">
@@ -34,14 +34,19 @@
     a { color:inherit; }
     body[data-home-menu="true"] .shell { width:min(1180px,calc(100% - 48px)); margin:0 auto; }
     body[data-home-menu="true"] header { display:flex; min-height:88px; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,.09); }
-    .brand-logo { display:block; width:104px; max-height:56px; object-fit:contain; filter:brightness(0) invert(1); opacity:.88; }
+    .brand-logo { display:block; width:94px; max-height:51px; object-fit:contain; filter:brightness(0) invert(1); opacity:.88; }
     .home-hero { position:relative; display:flex; min-height:min(82svh,790px); flex-direction:column; justify-content:center; padding:80px 0 96px; }
     .eyebrow { margin:0 0 35px; color:#c5c2bd; font-size:clamp(9px,2.7vw,12px); font-weight:750; letter-spacing:.22em; line-height:1.5; text-transform:uppercase; }
     .headline-wrap { position:relative; width:fit-content; max-width:100%; }
-    .home-hero h1 { position:relative; margin:0; color:var(--white); font-family:Anton,Impact,"Arial Narrow",sans-serif; font-size:clamp(76px,19vw,150px); font-weight:400; letter-spacing:-.035em; line-height:.84; }
+    .home-hero h1 { position:relative; margin:0; color:var(--white); font-family:Anton,Impact,"Arial Narrow",sans-serif; font-size:clamp(68px,14vw,132px); font-weight:400; letter-spacing:-.035em; line-height:.82; }
     .headline-line { display:block; white-space:nowrap; }
-    .signature { position:absolute; z-index:1; top:39%; left:40%; color:var(--gold); font-family:Allura,cursive; font-size:clamp(43px,11vw,86px); font-weight:400; line-height:1; letter-spacing:0; white-space:nowrap; transform:rotate(-7deg); }
+    .headline-line:first-child { position:relative; }
+    .digital-word { position:absolute; z-index:2; top:-.34em; left:68%; color:var(--gold); font-family:Allura,cursive; font-size:.72em; font-weight:400; line-height:1; letter-spacing:0; white-space:nowrap; transform:rotate(-7deg); }
+    .headline-bottom { display:flex; align-items:center; gap:0; width:max-content; max-width:100%; }
+    .money-bag { display:block; width:.98em; height:.98em; flex:none; margin-left:-.02em; overflow:visible; }
     .lead { max-width:660px; margin:43px 0 0; color:#d0ceca; font-size:clamp(16px,2.3vw,21px); line-height:1.58; }
+    .home-lead { max-width:720px; margin:38px 0 0; color:#d0ceca; font-size:clamp(15px,2vw,19px); line-height:1.75; text-align:center; }
+    .home-lead span { display:block; }
     .editorial-portrait { position:relative; z-index:1; overflow:hidden; width:100%; padding:clamp(10px,2vw,20px); background:#0a0a0a; }
     .portrait-backdrop { position:relative; display:grid; width:100%; place-items:center; overflow:hidden; aspect-ratio:1.185; background:linear-gradient(103deg,#f3f0eb 0 49.5%,#874d2e 49.5% 100%); }
     .portrait-parallax { position:relative; z-index:1; display:grid; width:100%; height:100%; place-items:center; transform:translate3d(0,var(--portrait-parallax,0px),0); }
@@ -81,12 +86,14 @@
     @media (max-width:600px) {
       body[data-home-menu="true"] .shell { width:min(100% - 30px,560px); }
       body[data-home-menu="true"] header { min-height:74px; }
-      .brand-logo { width:91px; max-height:51px; }
+      .brand-logo { width:82px; max-height:46px; }
       .home-hero { min-height:clamp(570px,76svh,710px); justify-content:flex-start; padding:61px 0 62px; }
       .eyebrow { max-width:330px; margin-bottom:35px; font-size:9px; letter-spacing:.2em; }
-      .home-hero h1 { font-size:clamp(88px,25vw,118px); line-height:.84; }
-      .signature { top:39%; left:39%; font-size:clamp(50px,15vw,70px); }
-      .lead { max-width:360px; margin-top:39px; font-size:16px; line-height:1.55; }
+      .home-hero h1 { font-size:clamp(58px,16vw,91px); line-height:.82; }
+      .digital-word { top:-.33em; left:67%; font-size:.7em; }
+      .headline-bottom { max-width:none; }
+      .money-bag { width:.9em; height:.9em; }
+      .home-lead { max-width:400px; margin:34px auto 0; font-size:15px; line-height:1.7; }
       .editorial-portrait { width:100vw; margin-left:calc((100vw - min(100vw - 30px,560px))/ -2); padding:10px 9px; }
       .portrait-backdrop { aspect-ratio:1.18; }
       .portrait-image { object-position:center 45%; }
@@ -96,8 +103,8 @@
     }
     @media (max-width:360px) {
       body[data-home-menu="true"] .shell { width:calc(100% - 26px); }
-      .home-hero h1 { font-size:clamp(80px,24vw,86px); }
-      .signature { left:38%; font-size:clamp(46px,14vw,54px); }
+      .home-hero h1 { font-size:clamp(52px,15.5vw,58px); }
+      .digital-word { left:66%; font-size:.68em; }
       .eyebrow { font-size:8px; }
     }
     @media (prefers-reduced-motion:reduce) {
@@ -117,10 +124,9 @@
     <main>
       <section class="home-hero" aria-labelledby="headline">
         <div class="headline-wrap">
-          <h1 id="headline" aria-label="Ideias em prática."><span class="headline-line" aria-hidden="true">Ideias</span><span class="headline-line" aria-hidden="true">em</span><span class="headline-line" aria-hidden="true">prática.</span></h1>
-          <span class="signature" aria-hidden="true">Xtatura</span>
+          <h1 id="headline" aria-label="Aguiador digital, transformo ideias em projectos que começam a pagar."><span class="headline-line">Aguiador<span class="digital-word">digital</span></span><span class="headline-line">transformo</span><span class="headline-line headline-bottom"><span>ideias em</span><svg class="money-bag" viewBox="0 0 180 180" role="img" aria-label="Saco branco com uma nota de dólar"><path fill="#f7f6f3" d="M70 21c-4-8-3-14 1-19 7 7 14 7 20 0 7 8 14 9 23 3 1 10-2 17-9 22l-2 8c17 11 35 20 44 39 9 19 17 49 22 70 3 11-4 20-17 23-33 9-75 9-108 0-13-3-20-12-17-23 5-21 13-51 22-70 9-19 27-28 44-39l-2-8c-8 5-15 4-21-6Z"/><path fill="#050505" d="M43 98 128 75l18 49-85 23z"/><path fill="#f7f6f3" d="m49 102 74-20 13 35-74 20z"/><path fill="none" stroke="#050505" stroke-width="3" d="M53 103c6 0 9-3 10-7m-4 41c5-3 9-3 13-1m48-53c0 5 3 9 8 11m-3 27c-1 5 1 9 6 12"/><circle cx="96" cy="110" r="11" fill="#050505"/><text x="96" y="116" fill="#f7f6f3" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">$</text></svg></span></h1>
         </div>
-        <p class="lead">Ideias não ficam no papel. Algumas ganham forma e tornam-se projectos reais com impacto.</p>
+        <p class="home-lead"><span>Criar muitas ideias é gato.</span><span>Eu toco a voar até começar a pagar.</span></p>
       </section>
       <section class="editorial-portrait" aria-label="Retrato editorial de Xtatura">
         <div class="portrait-backdrop">
