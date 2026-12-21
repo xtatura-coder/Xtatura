@@ -86,6 +86,11 @@
       <p class="site-feedback" data-qr-feedback role="status" aria-live="polite"></p>
     </dialog>`);
 
+  document.querySelectorAll('a[href]').forEach(link => {
+    link.target = '_blank';
+    link.relList.add('noopener', 'noreferrer');
+  });
+
   const menu = document.querySelector('.site-tools');
   document.querySelectorAll('.home-menu-links a').forEach(link => link.addEventListener('click', () => { if (menu) menu.open = false; }));
   const themeSwitch = document.querySelector('[data-theme-switch]');
