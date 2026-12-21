@@ -63,7 +63,7 @@
     .copy { max-width:650px; margin:18px 0 0; color:var(--muted); font-size:16px; line-height:1.75; }
     .metrics,.projects { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:38px; }
     .metric,.project { display:block; padding:26px; border:1px solid var(--line); background:var(--black-2); color:inherit; text-decoration:none; }
-    .metric:hover,.metric:focus-visible,.project:hover,.project:focus-visible { border-color:var(--brown); }
+    .metric:hover,.metric:focus-visible,.project:not(.project-static):hover,.project:not(.project-static):focus-visible { border-color:var(--brown); }
     .metric strong { display:block; color:var(--white); font-size:clamp(32px,4.5vw,50px); font-weight:700; letter-spacing:-.06em; line-height:1; }
     .metric span,.metric small,.project p { display:block; color:var(--muted); font-size:12px; line-height:1.5; }
     .metric span { margin-top:10px; color:var(--white); }
@@ -71,8 +71,12 @@
     .project strong { display:block; color:var(--white); font-size:23px; }
     .project p { margin:10px 0 0; }
     .project-link { display:inline-block; margin-top:18px; color:var(--brown); font-size:11px; font-weight:800; }
+    .featured-reels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:28px; }
+    .featured-reel { width:100%; overflow:hidden; border:1px solid var(--line); background:var(--black-2); aspect-ratio:9/16; }
+    .featured-reel iframe { display:block; width:100%; height:100%; border:0; }
     footer { display:flex; justify-content:space-between; gap:18px; padding:24px 0 30px; border-top:1px solid var(--line); color:#85817c; font-size:11px; }
-    footer a { text-decoration:none; }
+    footer a { color:inherit; text-decoration:none; }
+    footer a:hover,footer a:focus-visible { color:var(--gold); }
     @keyframes portrait-image-reveal { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
     @keyframes portrait-entry { from { opacity:0; transform:translate3d(0,28px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
     @keyframes portrait-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
@@ -95,7 +99,7 @@
       body[data-home-menu="true"] .shell { width:min(100% - 30px,560px); }
       body[data-home-menu="true"] header { min-height:74px; }
       .brand-logo { width:82px; max-height:46px; }
-      .home-hero { min-height:clamp(500px,68svh,630px); justify-content:flex-start; padding:48px 0 46px; }
+      .home-hero { min-height:0; justify-content:flex-start; padding:48px 0 0; }
       .eyebrow { max-width:330px; margin-bottom:35px; font-size:9px; letter-spacing:.2em; }
       .home-hero h1 { font-size:clamp(58px,16vw,91px); line-height:.82; }
       .digital-word { top:-.33em; left:67%; font-size:.7em; }
@@ -106,7 +110,8 @@
       .portrait-backdrop { aspect-ratio:1.18; }
       .portrait-image { object-position:center 45%; }
       .section { padding:62px 0; }
-      .metrics,.projects { grid-template-columns:1fr; }
+      .metrics,.projects,.featured-reels { grid-template-columns:1fr; }
+      .featured-reel { max-width:380px; margin-inline:auto; }
       footer { flex-direction:column; align-items:center; text-align:center; }
     }
     @media (max-width:360px) {
@@ -148,12 +153,13 @@
           </div>
         </div>
       </section>
-      <section class="section" id="sobre" aria-labelledby="sobre-title"><div class="section-grid"><p class="label">01 · Sobre mim</p><div><h2 id="sobre-title">Construir com intenção.</h2><p class="copy">Desenvolvo projectos a partir de necessidades concretas.</p></div></div></section>
-      <section class="section" id="perspectiva" aria-labelledby="perspectiva-title"><div class="section-grid"><p class="label">02 · Perspectiva</p><div><h2 id="perspectiva-title">Perguntar antes de responder.</h2><p class="copy">Escuta, análise e aprendizagem orientam cada projecto.</p></div></div></section>
-      <section class="section" id="projectos" aria-labelledby="projectos-title"><div class="section-grid"><p class="label">03 · Projectos e conteúdos</p><div><h2 id="projectos-title">Ideias que passam à prática.</h2><div class="projects"><a class="project" href="https://www.clantra.online/" target="_blank" rel="noopener noreferrer"><strong>Clantra</strong><p>Estratégia, tecnologia e estrutura comercial para apoiar o crescimento de empresas.</p><span class="project-link">Visitar projecto ↗</span></a><a class="project" href="https://whatsapp.com/channel/0029Vb9eM4hLSmbVkelWMs1B" target="_blank" rel="noopener noreferrer"><strong>Código XR</strong><p>Canal da Sol Express no WhatsApp.</p><span class="project-link">Abrir canal ↗</span></a></div></div></div></section>
+      <section class="section" id="sobre" aria-labelledby="sobre-title"><div class="section-grid"><p class="label">01 · Sobre mim</p><div><h2 id="sobre-title">Construir com intenção.</h2><p class="copy">Sou Xtatura, estrategista digital, influencer e empreendedor digital. Transformo ideias em projectos e partilho o caminho.</p></div></div></section>
+      <section class="section" id="perspectiva" aria-labelledby="perspectiva-title"><div class="section-grid"><p class="label">02 · Perspectiva</p><div><h2 id="perspectiva-title">Perguntar antes de responder.</h2><p class="copy">Uma ideia só ganha valor quando sai do papel. Antes de responder, pergunto; antes de criar, escuto.</p></div></div></section>
+      <section class="section" id="projectos" aria-labelledby="projectos-title"><div class="section-grid"><p class="label">03 · Projectos e conteúdos</p><div><h2 id="projectos-title">Ideias que passam à prática.</h2><div class="projects"><a class="project" href="https://www.clantra.online/" target="_blank" rel="noopener noreferrer"><strong>Clantra</strong><p>Estratégia, tecnologia e estrutura comercial para apoiar o crescimento de empresas.</p><span class="project-link">Visitar projecto ↗</span></a><article class="project project-static"><strong>Código XR</strong><p>Mentoria de competências digitais: Facebook Ads, inteligência artificial e produtos digitais.</p></article></div></div></div></section>
+      <section class="section" id="conteudos" aria-labelledby="conteudos-title"><div class="section-grid"><p class="label">Destaques</p><div><h2 id="conteudos-title">Conteúdos em destaque</h2><div class="featured-reels"><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1419053350360806%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 1" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2419847442157299%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 2" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2288507155342162%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 3" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></div></div></section>
       <section class="section" id="presenca" aria-labelledby="presenca-title"><div class="section-grid"><p class="label">04 · Presença digital</p><div><h2 id="presenca-title">Onde partilho ideias.</h2><div class="metrics"><a class="metric" href="https://www.facebook.com/xtatura.oficial/" target="_blank" rel="noopener noreferrer"><strong>3,3 mil</strong><span>Seguidores no Facebook</span><small>Ver perfil ↗</small></a><a class="metric" href="https://www.tiktok.com/@xtatura" target="_blank" rel="noopener noreferrer"><strong>21,6 mil</strong><span>Seguidores no TikTok</span><small>Ver perfil ↗</small></a></div></div></div></section>
     </main>
-    <footer><span>Xtatura</span></footer>
+    <footer><span>Xtatura</span><a class="footer-contact" href="mailto:x@xtatura.com">Parcerias: x@xtatura.com</a></footer>
   </div>
   <script type="module" src="/assets/supabase-client.js"></script>
 </body>
