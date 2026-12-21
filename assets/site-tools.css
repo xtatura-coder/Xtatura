@@ -89,8 +89,15 @@ body[data-home-menu="true"] .site-tools summary:focus-visible { outline:2px soli
 .home-menu-links { display:grid; gap:2px; margin:0 0 7px; }
 .home-menu-links a { display:flex; min-height:42px; align-items:center; padding:8px 10px; border-radius:9px; color:var(--white); font-size:13px; text-decoration:none; }
 .home-menu-links a:hover,.home-menu-links a:focus-visible { background:var(--black); outline:1px solid var(--site-accent); outline-offset:0; }
-.home-menu-group { display:grid; gap:0; margin-left:8px; padding-left:6px; border-left:1px solid var(--line); }
-.home-menu-group .home-menu-subitem { min-height:38px; margin-left:10px; padding-left:12px; border-left:0; color:var(--muted); font-size:12px; }
+.home-menu-group { margin:0; }
+body[data-home-menu="true"] .site-tools-panel .home-menu-group > summary { display:flex; width:auto; min-height:42px; align-items:center; justify-content:flex-start; padding:8px 10px; border:0; border-radius:9px; background:transparent; color:var(--white); cursor:pointer; font-size:13px; font-weight:400; list-style:none; opacity:1; }
+.home-menu-group > summary::-webkit-details-marker { display:none; }
+.home-menu-group > summary::after { width:7px; height:7px; margin:0 4px 4px auto; border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); content:""; transform:rotate(45deg); transition:transform .18s ease; }
+.home-menu-group[open] > summary::after { margin-bottom:0; transform:rotate(225deg); }
+body[data-home-menu="true"] .site-tools-panel .home-menu-group > summary:hover,
+body[data-home-menu="true"] .site-tools-panel .home-menu-group > summary:focus-visible { border:0; background:var(--black); opacity:1; outline:1px solid var(--site-accent); outline-offset:0; }
+.home-menu-submenu { display:grid; gap:2px; margin:0 0 8px 14px; padding-left:10px; border-left:1px solid var(--line); }
+.home-menu-group .home-menu-subitem { min-height:38px; padding-left:12px; color:var(--muted); font-size:12px; }
 @media (prefers-reduced-motion:reduce) {
   body[data-home-menu="true"] .home-menu-mark i { transition:none; }
 }

@@ -29,10 +29,13 @@
             <a href="/#perspectiva">Perspectiva</a>
             <a href="/projectos">Projectos</a>
             <a href="/#presenca">Onde partilho ideias</a>
-            <div class="home-menu-group">
-              <a href="/associados">Associados</a>
-              <a class="home-menu-subitem" href="/associados/solexpress" aria-label="Programa de associados Sol Express">Associados Sol Express</a>
-            </div>
+            <details class="home-menu-group">
+              <summary>Associados</summary>
+              <div class="home-menu-submenu">
+                <a class="home-menu-subitem" href="/associados">Associados</a>
+                <a class="home-menu-subitem" href="/associados/solexpress" aria-label="Programa de associados Sol Express">Associados Sol Express</a>
+              </div>
+            </details>
           </nav>
           <div class="site-tool-divider"></div>` : '';
     const menuIcon = isHome
