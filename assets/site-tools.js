@@ -25,7 +25,7 @@
     const isHome = page.dataset.homeMenu === 'true';
     const homeNavigation = isHome ? `
           <nav class="home-menu-links" aria-label="Secções e páginas">
-            <a href="/#sobre">Sobre mim</a>
+            <a href="#sobre-panel" data-open-about>Sobre</a>
             <a href="/#perspectiva">Perspectiva</a>
             <a href="/projectos">Projectos</a>
             <a href="/#presenca">Onde partilho ideias</a>
