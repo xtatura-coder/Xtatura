@@ -76,17 +76,17 @@ body[data-home-menu="true"] .shell { padding-bottom:96px; }
 body[data-home-menu="true"] .site-reveal.site-revealed { animation-duration:.68s; }
 body[data-home-menu="true"] .site-pop.site-revealed { animation-duration:.55s; }
 body[data-home-menu="true"] .site-tools summary {
-  display:grid; width:46px; min-height:46px; place-items:center; padding:0;
-  border:0; border-radius:0; background:transparent; color:#fff; font-size:0;
+  display:grid; width:50px; min-height:50px; place-items:center; padding:0;
+  border:1px solid var(--line); border-radius:999px; background:var(--black-2); color:var(--white); font-size:0;
 }
 body[data-home-menu="true"] .site-tools summary svg,
 body[data-home-menu="true"] .site-tools summary > span:not(.home-menu-mark) { display:none; }
 body[data-home-menu="true"] .site-tools summary:hover,
-body[data-home-menu="true"] .site-tools summary:focus-visible { border:0; background:transparent; opacity:.78; }
-body[data-home-menu="true"] .site-tools summary:focus-visible { outline:2px solid rgba(255,255,255,.55); outline-offset:3px; }
+body[data-home-menu="true"] .site-tools summary:focus-visible { border-color:var(--site-accent); background:var(--black-2); opacity:.9; }
+body[data-home-menu="true"] .site-tools summary:focus-visible { outline:2px solid var(--site-accent); outline-offset:3px; }
 .home-menu-mark { display:flex; width:29px; flex-direction:column; align-items:flex-start; gap:7px; }
-.home-menu-mark i { display:block; width:29px; height:1px; background:#fff; }
-.home-menu-mark i + i { width:17px; }
+.home-menu-mark i { display:block; width:29px; height:2px; background:var(--white); }
+.home-menu-mark i + i { width:18px; }
 .home-menu-links { display:grid; gap:2px; margin:0 0 7px; }
 .home-menu-links a,.home-menu-links button { display:flex; min-height:42px; align-items:center; padding:8px 10px; border-radius:9px; color:var(--white); font-size:13px; text-decoration:none; }
 .home-menu-links a:hover,.home-menu-links a:focus-visible,.home-menu-links button:hover,.home-menu-links button:focus-visible { background:var(--black); outline:1px solid var(--site-accent); outline-offset:0; }

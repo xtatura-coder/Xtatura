@@ -29,6 +29,7 @@
             <button type="button" data-site-window="projectos">Projectos</button>
             <button type="button" data-site-window="conteudos">Conteúdos</button>
             <button type="button" data-site-window="contacto">Contacto</button>
+            <a href="/associados">Associados</a>
           </nav>
           <div class="site-tool-divider"></div>` : '';
     const menuIcon = isHome
