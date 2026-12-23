@@ -1,14 +1,38 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
-    { "src": "assets/**", "use": "@vercel/static" },
-    { "src": "manus-routes.json", "use": "@vercel/static" },
-    { "src": "robots.txt", "use": "@vercel/static" },
-    { "src": "sitemap.xml", "use": "@vercel/static" },
-    { "src": "projectos/**", "use": "@vercel/static" },
-    { "src": "associadossolexpress/**", "use": "@vercel/static" },
-    { "src": "associados/**", "use": "@vercel/static" }
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "manus-routes.json",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "robots.txt",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "sitemap.xml",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "projectos/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "associadossolexpress/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "associados/**",
+      "use": "@vercel/static"
+    }
   ],
   "redirects": [
     {
@@ -29,6 +53,32 @@
       "headers": {
         "cache-control": "public, max-age=3600"
       }
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/sobre",
+      "destination": "/"
+    },
+    {
+      "source": "/sobre/",
+      "destination": "/"
+    },
+    {
+      "source": "/conteudos",
+      "destination": "/"
+    },
+    {
+      "source": "/conteudos/",
+      "destination": "/"
+    },
+    {
+      "source": "/contacto",
+      "destination": "/"
+    },
+    {
+      "source": "/contacto/",
+      "destination": "/"
     }
   ]
 }

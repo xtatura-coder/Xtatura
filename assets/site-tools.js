@@ -25,11 +25,10 @@
     const isHome = page.dataset.homeMenu === 'true';
     const homeNavigation = isHome ? `
           <nav class="home-menu-links" aria-label="Secções e páginas">
-            <a href="#sobre-panel" data-open-about>Sobre</a>
-            <a href="/#perspectiva">Perspectiva</a>
-            <a href="/projectos">Projectos</a>
-            <a href="/#presenca">Onde partilho ideias</a>
-            <a href="/associados">Associados</a>
+            <button type="button" data-site-window="sobre">Sobre</button>
+            <button type="button" data-site-window="projectos">Projectos</button>
+            <button type="button" data-site-window="conteudos">Conteúdos</button>
+            <button type="button" data-site-window="contacto">Contacto</button>
           </nav>
           <div class="site-tool-divider"></div>` : '';
     const menuIcon = isHome

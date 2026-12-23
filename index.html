@@ -22,9 +22,9 @@
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/allura-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('xtatura-site-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-  <link rel="stylesheet" href="/assets/site-tools.css?v=20261221-1330">
+  <link rel="stylesheet" href="/assets/site-tools.css?v=20261223-2322">
   <script defer src="/assets/qrcode-generator.js"></script>
-  <script defer src="/assets/site-tools.js?v=20261223-2315"></script>
+  <script defer src="/assets/site-tools.js?v=20261223-2322"></script>
   <style>
     @font-face { font-family:Anton; src:url('/assets/fonts/anton-latin-400-normal.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
     @font-face { font-family:Allura; src:url('/assets/fonts/allura-latin-400-normal.woff2') format('woff2'); font-style:normal; font-weight:400; font-display:swap; }
@@ -171,15 +171,92 @@
       <section class="section" id="conteudos" aria-labelledby="conteudos-title"><div class="section-grid"><p class="label">Destaques</p><div><h2 id="conteudos-title">Conteúdos em destaque</h2><div class="featured-reels"><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1419053350360806%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 1" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2419847442157299%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 2" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2288507155342162%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 3" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></div></div></section>
       <section class="section" id="presenca" aria-labelledby="presenca-title"><div class="section-grid"><p class="label">04 · Presença digital</p><div><h2 id="presenca-title">Onde partilho ideias.</h2><div class="metrics"><a class="metric" href="https://www.facebook.com/xtatura.oficial/" target="_blank" rel="noopener noreferrer"><strong>3,3 mil</strong><span>Seguidores no Facebook</span><small>Ver perfil ↗</small></a><a class="metric" href="https://www.tiktok.com/@xtatura" target="_blank" rel="noopener noreferrer"><strong>21,6 mil</strong><span>Seguidores no TikTok</span><small>Ver perfil ↗</small></a></div></div></div></section>
     </main>
-    <section class="about-panel" data-about-panel hidden aria-labelledby="about-panel-title">
-      <button class="about-back" type="button" data-close-about aria-label="Voltar">←</button>
-      <div class="about-panel-content">
-        <h1 id="about-panel-title">Sobre</h1>
-        <div data-about-content><!-- O conteúdo será colocado aqui posteriormente. --></div>
-      </div>
+    <section class="site-window-layer" data-site-window-layer aria-live="polite" hidden>
+      <section class="site-window" data-site-window-panel="sobre" aria-labelledby="site-window-sobre-title">
+        <button class="site-window-back" type="button" data-close-site-window aria-label="Voltar">←</button>
+        <div class="site-window-content">
+          <p class="label">Sobre</p>
+          <h1 id="site-window-sobre-title">Construir com intenção.</h1>
+          <p class="copy">Sou Xtatura, estrategista digital, influencer e empreendedor digital. Transformo ideias em projectos e partilho o caminho.</p>
+          <h2>Aguiador digital.</h2>
+          <p class="copy">Criar muitas ideias é gato. Eu toco a voar até começar a pagar.</p>
+        </div>
+      </section>
+      <section class="site-window" data-site-window-panel="projectos" hidden aria-labelledby="site-window-projectos-title">
+        <button class="site-window-back" type="button" data-close-site-window aria-label="Voltar">←</button>
+        <div class="site-window-content">
+          <p class="label">Projectos</p>
+          <h1 id="site-window-projectos-title">Ideias que passam à prática.</h1>
+          <div class="projects">
+            <a class="project" href="https://www.clantra.online/" target="_blank" rel="noopener noreferrer"><strong>Clantra</strong><p>Estratégia, tecnologia e estrutura comercial para apoiar o crescimento de empresas.</p><span class="project-link">Visitar projecto ↗</span></a>
+            <article class="project project-static"><strong>Código XR</strong><p>Apresentação de projecto.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="site-window" data-site-window-panel="conteudos" hidden aria-labelledby="site-window-conteudos-title">
+        <button class="site-window-back" type="button" data-close-site-window aria-label="Voltar">←</button>
+        <div class="site-window-content">
+          <p class="label">Conteúdos</p>
+          <h1 id="site-window-conteudos-title">Conteúdos em destaque.</h1>
+          <div class="featured-reels">
+            <div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1419053350360806%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 1" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2419847442157299%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 2" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+            <div class="featured-reel"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2288507155342162%2F&amp;show_text=false&amp;width=360" width="360" height="640" title="Reel em destaque 3" loading="lazy" scrolling="no" allow="clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+          </div>
+        </div>
+      </section>
+      <section class="site-window" data-site-window-panel="contacto" hidden aria-labelledby="site-window-contacto-title">
+        <button class="site-window-back" type="button" data-close-site-window aria-label="Voltar">←</button>
+        <div class="site-window-content">
+          <p class="label">Contacto</p>
+          <h1 id="site-window-contacto-title">Parcerias.</h1>
+          <p class="copy">Para parcerias, utilize o contacto existente:</p>
+          <a class="contact-window-link" href="mailto:x@xtatura.com">x@xtatura.com</a>
+        </div>
+      </section>
     </section>
     <footer><span>Xtatura</span><a class="footer-contact" href="mailto:x@xtatura.com">Parcerias: x@xtatura.com</a></footer>
   </div>
   <script type="module" src="/assets/supabase-client.js"></script>
+  <script>
+    (() => {
+      const layer = document.querySelector('[data-site-window-layer]');
+      const panels = [...document.querySelectorAll('[data-site-window-panel]')];
+      const routeFor = name => `/${name}`;
+      const nameForPath = path => ({ '/sobre': 'sobre', '/projectos': 'projectos', '/conteudos': 'conteudos', '/contacto': 'contacto' })[path];
+      const closeWindow = (restoreUrl = true) => {
+        panels.forEach(panel => { panel.hidden = true; });
+        if (layer) layer.hidden = true;
+        document.body.dataset.siteWindowOpen = 'false';
+        if (restoreUrl && location.pathname !== '/') history.pushState({}, '', '/');
+      };
+      const openWindow = (name, updateUrl = true) => {
+        const panel = panels.find(item => item.dataset.siteWindowPanel === name);
+        if (!panel) return;
+        panels.forEach(item => { item.hidden = item !== panel; });
+        if (layer) layer.hidden = false;
+        document.body.dataset.siteWindowOpen = 'true';
+        if (updateUrl && location.pathname !== routeFor(name)) history.pushState({ siteWindow: name }, '', routeFor(name));
+        panel.querySelector('[data-close-site-window]')?.focus();
+      };
+      document.addEventListener('click', event => {
+        const trigger = event.target.closest('[data-site-window]');
+        if (trigger) {
+          event.preventDefault();
+          openWindow(trigger.dataset.siteWindow);
+          document.querySelector('.site-tools')?.removeAttribute('open');
+          return;
+        }
+        if (event.target.closest('[data-close-site-window]')) closeWindow();
+      });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && document.body.dataset.siteWindowOpen === 'true') closeWindow(); });
+      window.addEventListener('popstate', () => {
+        const name = nameForPath(location.pathname);
+        if (name) openWindow(name, false); else closeWindow(false);
+      });
+      const initial = nameForPath(location.pathname);
+      if (initial) openWindow(initial, false);
+    })();
+  </script>
 </body>
 </html>
