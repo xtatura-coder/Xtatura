@@ -13,6 +13,18 @@ const slugOptions = [
   ['solexpress', 'Funil Sol Express'],
   ['global', 'Definições públicas gerais'],
 ];
+const mediaSlots = [
+  { id:'home-top', label:'Homepage — fotografia principal, antes do título', slug:'home', key:'home.top', kind:'image', fallback:'/assets/xtatura-top-reference.jpg' },
+  { id:'home-portrait', label:'Homepage — retrato, depois do título', slug:'home', key:'home.portrait', kind:'image', fallback:'/assets/xtatura-portrait-paulo.jpg' },
+  { id:'site-logo', label:'Logótipo Xtatura — cabeçalho', settingsKey:'logo_url', kind:'image', fallback:'/assets/xtatura-logo-transparent.png', superAdminOnly:true },
+  { id:'se-flyer', label:'Sol Express — flyer', slug:'solexpress', key:'se.flyer', kind:'image' },
+  { id:'se-video', label:'Sol Express — vídeo principal', slug:'solexpress', key:'se.video', kind:'video' },
+  { id:'se-screen-1', label:'Sol Express — captura de ecrã 1', slug:'solexpress', key:'se.screenshot.1', kind:'image' },
+  { id:'se-screen-2', label:'Sol Express — captura de ecrã 2', slug:'solexpress', key:'se.screenshot.2', kind:'image' },
+  { id:'se-screen-3', label:'Sol Express — captura de ecrã 3', slug:'solexpress', key:'se.screenshot.3', kind:'image' },
+  { id:'se-proof-1', label:'Sol Express — prova real 1', slug:'solexpress', key:'se.proof.1', kind:'image' },
+  { id:'se-proof-2', label:'Sol Express — prova real 2', slug:'solexpress', key:'se.proof.2', kind:'image' },
+];
 let currentUser = null;
 let currentRole = null;
 let currentSection = 'content';
@@ -28,6 +40,7 @@ function escapeHtml(value = '') {
 function explainError(error) {
   const message = error?.message || 'Ocorreu um erro inesperado.';
   if (/invalid login credentials/i.test(message)) return 'Email ou palavra-passe incorrectos.';
+  if (/already registered|user already exists|email.*already.*registered/i.test(message)) return 'Esta conta já foi criada. Usa “Recuperar palavra-passe” para escolher uma nova.';
   if (/email not confirmed/i.test(message)) return 'Confirma primeiro o email através da mensagem enviada pela base de dados.';
   if (/rate limit/i.test(message)) return 'Foram feitas demasiadas tentativas. Aguarda alguns minutos e tenta novamente.';
   return message;
@@ -156,17 +169,17 @@ function renderAdmin() {
   adminView.innerHTML = `
     <header class="topbar"><div class="topbrand"><img src="/assets/xtatura-logo-transparent.png" alt=""><span>Xtatura · Admin</span></div><div class="userbox"><span>${escapeHtml(currentUser?.email || '')} · <strong>${superAdmin ? 'Super Admin' : 'Admin'}</strong></span><button class="button secondary" id="logout" type="button">Terminar sessão</button></div></header>
     <div class="layout"><nav class="sidebar" aria-label="Navegação de administração">
-      <button class="navbtn active" data-section="content">Conteúdo do site</button><button class="navbtn" data-section="media">Multimédia</button>
-      ${superAdmin ? '<button class="navbtn" data-section="admins">Administradores</button><button class="navbtn" data-section="settings">Definições da loja</button>' : ''}
+      <button class="navbtn active" data-section="content">Conteúdo do site</button><button class="navbtn" data-section="media">Fotografias e vídeos</button>
+      ${superAdmin ? '<button class="navbtn" data-section="admins">Administradores</button><button class="navbtn" data-section="settings">Definições do site</button>' : ''}
       <button class="navbtn" data-section="account">A minha conta</button>
     </nav><main class="main">
       <section id="section-content" class="tab-panel active"><div class="page-head"><div><h1>Conteúdo do site</h1><p>Gere conteúdo das páginas já integradas sem alterar ficheiros do site.</p></div></div>
         <div class="card"><h2>Escolher página</h2><p>O conteúdo público é guardado por página e lido pelo próprio site. Campos ainda não integrados continuam a apresentar o conteúdo actual.</p><div class="row"><div class="field"><label for="content-page">Página / área</label><select id="content-page">${slugOptions.map(([slug,label])=>`<option value="${slug}">${label}</option>`).join('')}</select></div><button class="button secondary" id="load-content" type="button">Carregar</button></div><div class="field"><label for="content-json">Conteúdo JSON</label><textarea class="json-editor" id="content-json" spellcheck="false" aria-describedby="content-help"></textarea><span id="content-help" class="small">Modelo: { "texts": { "solexpress.title": "Novo título" }, "links": {}, "media": {} }. Os identificadores disponíveis são exibidos na página pública e podem ser acrescentados ao CMS.</span></div><div class="row"><button class="button" id="save-content" type="button">Guardar alterações</button><span id="content-status" class="status" role="status"></span></div></div>
         <div class="card"><h2>Checkout Sol Express</h2><p>O link existente será configurado aqui quando for fornecido. Não foi criado qualquer checkout novo.</p><div class="field"><label for="checkout-url">URL do checkout já existente</label><input id="checkout-url" type="url" inputmode="url" placeholder="https://…"></div><button class="button" id="save-checkout" type="button">Guardar URL</button><span id="checkout-status" class="status"></span></div>
       </section>
-      <section id="section-media" class="tab-panel"><div class="page-head"><div><h1>Multimédia</h1><p>Carrega flyers, capturas de ecrã, comprovativos reais e vídeos para usar nos conteúdos.</p></div></div><div class="card"><h2>Carregar ficheiro</h2><p>Ficheiros ficam num bucket público de media do site. Limite por ficheiro: 200 MB; imagens, MP4, WebM e PDF.</p><div class="upload-box"><input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm,application/pdf"><button class="button" id="upload-media" type="button">Carregar</button><div id="media-status" class="status" role="status"></div></div><div id="media-list" class="media-list"></div></div></section>
+      <section id="section-media" class="tab-panel"><div class="page-head"><div><h1>Fotografias e vídeos</h1><p>Escolhe onde queres usar o ficheiro, selecciona-o no telemóvel e toca em “Carregar e aplicar”. Não precisas de editar código nem JSON.</p></div></div><div class="card"><h2>Adicionar ou trocar uma imagem</h2><p>1. Escolhe uma localização. A pré-visualização mostra a imagem actual (ou a imagem original do site). 2. Escolhe o novo ficheiro e carrega em aplicar.</p><div class="field"><label for="media-slot">Localização no site</label><select id="media-slot">${mediaSlots.filter(slot=>!slot.superAdminOnly||superAdmin).map(slot=>`<option value="${escapeHtml(slot.id)}">${escapeHtml(slot.label)}</option>`).join('')}</select></div><div class="media-preview" aria-live="polite"><img id="media-preview-image" alt="Pré-visualização da imagem actual" hidden><video id="media-preview-video" controls playsinline preload="metadata" aria-label="Pré-visualização do vídeo actual" hidden></video><p id="media-preview-empty">A carregar pré-visualização…</p><p class="media-preview-label" id="media-preview-label"></p></div><div class="field"><label for="media-slot-file">Novo ficheiro</label><input id="media-slot-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div><div class="row"><button class="button" id="apply-media" type="button">Carregar e aplicar</button><button class="button secondary hidden" id="remove-media" type="button">Repor original do site</button></div><p class="status" id="media-slot-status" role="status" aria-live="polite"></p><p class="small">O ficheiro que substituir não é apagado; podes voltar a aplicá-lo mais tarde. Usa apenas imagens e provas reais com autorização. Limite por ficheiro: 200 MB.</p></div><div class="card"><h2>Ficheiros já carregados</h2><p>Biblioteca dos ficheiros guardados nesta conta.</p><div id="media-list" class="media-list"></div></div></section>
       ${superAdmin ? `<section id="section-admins" class="tab-panel"><div class="page-head"><div><h1>Administradores</h1><p>Convida administradores por email. Só o Super Admin pode gerir estes acessos.</p></div></div><div class="card"><h2>Convidar administrador</h2><div class="row"><div class="field"><label for="invite-email">Email</label><input id="invite-email" type="email" placeholder="admin@exemplo.com"></div><button class="button" id="invite-admin" type="button">Enviar convite</button></div><span id="invite-status" class="status"></span></div><div class="card"><h2>Acessos actuais</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Email</th><th>Papel</th><th>Adicionado</th><th></th></tr></thead><tbody id="admin-list"></tbody></table></div></div></section>
-      <section id="section-settings" class="tab-panel"><div class="page-head"><div><h1>Definições da loja</h1><p>Reservadas exclusivamente ao Super Admin.</p></div></div><div class="card"><h2>Identidade e contactos</h2><p>Altera os dados públicos da loja sem expor configurações privadas.</p><div class="field"><label for="store-name">Nome da loja</label><input id="store-name" maxlength="120"></div><div class="field"><label for="store-logo">URL do logótipo</label><input id="store-logo" type="url" placeholder="https://…"></div><div class="field"><label for="store-email">Email de contacto</label><input id="store-email" type="email"></div><div class="field"><label for="store-phone">Telefone</label><input id="store-phone" type="tel"></div><div class="field"><label for="store-whatsapp">WhatsApp (inclui indicativo)</label><input id="store-whatsapp" type="tel"></div><button class="button" id="save-settings" type="button">Guardar definições</button><span id="settings-status" class="status"></span></div></section>` : ''}
+      <section id="section-settings" class="tab-panel"><div class="page-head"><div><h1>Definições do site Xtatura</h1><p>Reservadas exclusivamente ao Super Admin.</p></div></div><div class="card"><h2>Identidade e contactos</h2><p>Altera os dados públicos do site Xtatura. Telefone e WhatsApp só aparecem no site se os preencheres abaixo. Não introduzas informação privada.</p><div class="field"><label for="store-name">Nome apresentado no site</label><input id="store-name" maxlength="120"></div><div class="field"><label for="store-logo">URL do logótipo</label><input id="store-logo" type="url" placeholder="https://…"><span class="small">Também podes escolher o logótipo em “Fotografias e vídeos”.</span></div><div class="field"><label for="store-email">Email público de contacto</label><input id="store-email" type="email"></div><div class="field"><label for="store-phone">Telefone público (com indicativo)</label><input id="store-phone" type="tel"></div><div class="field"><label for="store-whatsapp">WhatsApp público (inclui indicativo)</label><input id="store-whatsapp" type="tel"></div><button class="button" id="save-settings" type="button">Guardar definições</button><span id="settings-status" class="status"></span></div></section>` : ''}
       <section id="section-account" class="tab-panel"><div class="page-head"><div><h1>A minha conta</h1><p>Dados do utilizador autenticado e alteração da palavra-passe.</p></div></div><div class="card"><h2>Perfil</h2><img class="profile-avatar" id="profile-avatar" src="${escapeHtml(metadataAvatar)}" alt="Fotografia de perfil"${metadataAvatar ? '' : ' hidden'}><div class="field"><label for="profile-name">Nome</label><input id="profile-name" maxlength="120" value="${escapeHtml(metadataName)}"></div><div class="field"><label for="profile-photo">URL HTTPS da fotografia</label><input id="profile-photo" type="url" inputmode="url" placeholder="https://…" value="${escapeHtml(metadataAvatar)}"></div><div class="field"><label>Email autenticado</label><input value="${escapeHtml(currentUser?.email || '')}" disabled></div><button class="button" id="save-profile" type="button">Guardar perfil</button><span id="profile-status" class="status"></span></div><div class="card"><h2>Alterar palavra-passe</h2><div class="field"><label for="account-password">Nova palavra-passe</label><input id="account-password" type="password" minlength="8" autocomplete="new-password"></div><button class="button secondary" id="change-password" type="button">Actualizar palavra-passe</button><span id="password-status" class="status"></span></div></section>
     </main></div>`;
   authView.classList.add('hidden');
@@ -177,12 +190,14 @@ function renderAdmin() {
   $('#load-content').addEventListener('click', loadContent);
   $('#save-content').addEventListener('click', saveContent);
   $('#save-checkout').addEventListener('click', saveCheckout);
-  $('#upload-media').addEventListener('click', uploadMedia);
+  $('#media-slot').addEventListener('change', syncMediaSlot);
+  $('#apply-media').addEventListener('click', applyMediaSlot);
+  $('#remove-media').addEventListener('click', removeMediaSlot);
   $('#save-profile').addEventListener('click', saveProfile);
   $('#change-password').addEventListener('click', changePassword);
   $('#invite-admin')?.addEventListener('click', inviteAdmin);
   $('#save-settings')?.addEventListener('click', saveSettings);
-  loadContent(); loadMedia();
+  loadContent(); loadMedia(); syncMediaSlot();
   if (superAdmin) { loadAdminUsers(); loadSettings(); }
 }
 function switchSection(section) {
@@ -254,6 +269,99 @@ async function loadMedia(newUrl = '') {
     catch { window.prompt('Copia este URL:', button.dataset.copyUrl); }
   }));
 }
+
+function selectedMediaSlot() { return mediaSlots.find(slot => slot.id === $('#media-slot')?.value); }
+async function mediaSlotUrl(slot) {
+  if (slot.settingsKey) {
+    const { data, error } = await supabase.from('site_settings').select('settings').eq('id', 1).maybeSingle();
+    if (error) throw error;
+    return data?.settings?.[slot.settingsKey] || '';
+  }
+  const { data, error } = await supabase.from('site_content').select('content').eq('slug', slot.slug).maybeSingle();
+  if (error) throw error;
+  return data?.content?.media?.[slot.key] || '';
+}
+async function syncMediaSlot() {
+  const slot = selectedMediaSlot(); if (!slot) return;
+  const image = $('#media-preview-image'), video = $('#media-preview-video'), empty = $('#media-preview-empty');
+  const status = $('#media-slot-status'), fileInput = $('#media-slot-file');
+  fileInput.accept = slot.kind === 'video' ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp,image/avif';
+  $('#media-preview-label').textContent = slot.label;
+  $('#remove-media').classList.add('hidden');
+  status.textContent = '';
+  try {
+    const customUrl = await mediaSlotUrl(slot);
+    const url = customUrl || slot.fallback || '';
+    image.hidden = true; video.hidden = true;
+    if (slot.kind === 'video' && url) { video.src = url; video.hidden = false; image.removeAttribute('src'); }
+    else if (slot.kind === 'image' && url) { image.src = url; image.hidden = false; video.pause(); video.removeAttribute('src'); }
+    empty.textContent = url ? (customUrl ? 'Imagem actualmente aplicada.' : 'Imagem original actual do site.') : 'Ainda não foi adicionada uma imagem a esta localização.';
+    empty.hidden = false;
+    if (customUrl) $('#remove-media').classList.remove('hidden');
+  } catch (error) {
+    image.hidden = true; video.hidden = true; empty.hidden = false;
+    empty.textContent = 'Não foi possível carregar a pré-visualização. Podes tentar novamente.';
+    status.textContent = explainError(error);
+  }
+}
+async function applyMediaSlot() {
+  const slot = selectedMediaSlot(), file = $('#media-slot-file').files?.[0];
+  if (!slot || !file) return $('#media-slot-status').textContent = 'Escolhe uma fotografia ou vídeo primeiro.';
+  if (file.size > 200 * 1024 * 1024) return $('#media-slot-status').textContent = 'O ficheiro ultrapassa o limite de 200 MB.';
+  const allowed = slot.kind === 'video' ? ['video/mp4','video/webm'] : ['image/jpeg','image/png','image/webp','image/avif'];
+  if (!allowed.includes(file.type)) return $('#media-slot-status').textContent = slot.kind === 'video' ? 'Escolhe um vídeo MP4 ou WebM.' : 'Escolhe uma imagem JPEG, PNG, WebP ou AVIF.';
+  $('#apply-media').disabled = true;
+  $('#media-slot-status').textContent = 'A carregar e a aplicar…';
+  const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(-100) || 'ficheiro';
+  const path = `${currentUser.id}/${Date.now()}-${safeName}`;
+  const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, { contentType:file.type, upsert:false });
+  if (uploadError) { $('#apply-media').disabled = false; return $('#media-slot-status').textContent = explainError(uploadError); }
+  const url = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  let saveError = null;
+  if (slot.settingsKey) {
+    const { data, error: readError } = await supabase.from('site_settings').select('settings').eq('id',1).maybeSingle();
+    if (readError) { $('#apply-media').disabled = false; await loadMedia(url); return $('#media-slot-status').textContent = `Ficheiro carregado, mas não aplicado: ${explainError(readError)}`; }
+    const settings = data?.settings || {}; settings[slot.settingsKey] = url;
+    const result = await supabase.from('site_settings').upsert({ id:1, settings, updated_by:currentUser.id, updated_at:new Date().toISOString() });
+    saveError = result.error;
+  } else {
+    const { data, error: readError } = await supabase.from('site_content').select('content').eq('slug',slot.slug).maybeSingle();
+    if (readError) { $('#apply-media').disabled = false; await loadMedia(url); return $('#media-slot-status').textContent = `Ficheiro carregado, mas não aplicado: ${explainError(readError)}`; }
+    const content = data?.content || {}; content.media = content.media && typeof content.media === 'object' && !Array.isArray(content.media) ? content.media : {};
+    content.media[slot.key] = url;
+    const result = await supabase.from('site_content').upsert({ slug:slot.slug, content, updated_by:currentUser.id, updated_at:new Date().toISOString() });
+    saveError = result.error;
+  }
+  $('#apply-media').disabled = false;
+  $('#media-slot-file').value = '';
+  if (saveError) $('#media-slot-status').textContent = `O ficheiro foi carregado, mas não foi aplicado: ${explainError(saveError)}`;
+  else { await syncMediaSlot(); $('#media-slot-status').textContent = 'Imagem aplicada. Actualiza o site público para a veres.'; }
+  await loadMedia(url);
+}
+async function removeMediaSlot() {
+  const slot = selectedMediaSlot(); if (!slot) return;
+  $('#remove-media').disabled = true;
+  $('#media-slot-status').textContent = 'A repor a imagem original…';
+  let error = null;
+  if (slot.settingsKey) {
+    const { data, error: readError } = await supabase.from('site_settings').select('settings').eq('id',1).maybeSingle();
+    if (readError) error = readError;
+    else {
+      const settings = data?.settings || {}; delete settings[slot.settingsKey];
+      const result = await supabase.from('site_settings').upsert({ id:1, settings, updated_by:currentUser.id, updated_at:new Date().toISOString() }); error = result.error;
+    }
+  } else {
+    const { data, error: readError } = await supabase.from('site_content').select('content').eq('slug',slot.slug).maybeSingle();
+    if (readError) error = readError;
+    else {
+      const content = data?.content || {}; content.media = content.media && typeof content.media === 'object' && !Array.isArray(content.media) ? content.media : {}; delete content.media[slot.key];
+      const result = await supabase.from('site_content').upsert({ slug:slot.slug, content, updated_by:currentUser.id, updated_at:new Date().toISOString() }); error = result.error;
+    }
+  }
+  $('#remove-media').disabled = false;
+  if (error) $('#media-slot-status').textContent = explainError(error);
+  else { await syncMediaSlot(); $('#media-slot-status').textContent = 'Personalização removida. A imagem original do site foi reposta.'; }
+}
 async function loadAdminUsers() {
   const body = $('#admin-list'); if (!body) return;
   const { data, error } = await supabase.from('admin_users').select('user_id,email,role,created_at').order('created_at');
@@ -291,10 +399,13 @@ async function loadSettings() {
   $('#store-whatsapp').value = settings.whatsapp || '';
 }
 async function saveSettings() {
-  const settings = { name: $('#store-name').value.trim(), logo_url: $('#store-logo').value.trim(), email: $('#store-email').value.trim(), phone: $('#store-phone').value.trim(), whatsapp: $('#store-whatsapp').value.trim() };
+  const { data, error: readError } = await supabase.from('site_settings').select('settings').eq('id',1).maybeSingle();
+  if (readError) return $('#settings-status').textContent = explainError(readError);
+  const existing = data?.settings && typeof data.settings === 'object' && !Array.isArray(data.settings) ? data.settings : {};
+  const settings = { ...existing, name: $('#store-name').value.trim(), logo_url: $('#store-logo').value.trim(), email: $('#store-email').value.trim(), phone: $('#store-phone').value.trim(), whatsapp: $('#store-whatsapp').value.trim() };
   if (settings.logo_url && !/^https:\/\//i.test(settings.logo_url)) return $('#settings-status').textContent = 'O logótipo deve usar HTTPS.';
   const { error } = await supabase.from('site_settings').upsert({ id: 1, settings, updated_by: currentUser.id, updated_at: new Date().toISOString() });
-  $('#settings-status').textContent = error ? explainError(error) : 'Definições guardadas.';
+  $('#settings-status').textContent = error ? explainError(error) : 'Definições do site guardadas.';
 }
 async function saveProfile() {
   const full_name = $('#profile-name').value.trim();

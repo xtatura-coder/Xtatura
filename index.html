@@ -12,17 +12,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Xtatura">
   <meta property="og:url" content="https://xtatura.vercel.app/">
-  <meta property="og:image" content="https://xtatura.vercel.app/assets/xtatura-editorial-portrait-gradient.jpg">
+  <meta property="og:image" content="https://xtatura.vercel.app/assets/xtatura-portrait-paulo.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aguiador digital — Xtatura">
   <meta name="twitter:description" content="Criar muitas ideias é gato. Eu toco a voar até começar a pagar.">
-  <meta name="twitter:image" content="https://xtatura.vercel.app/assets/xtatura-editorial-portrait-gradient.jpg">
+  <meta name="twitter:image" content="https://xtatura.vercel.app/assets/xtatura-portrait-paulo.jpg">
   <link rel="canonical" href="https://xtatura.vercel.app/">
   <link rel="icon" type="image/png" href="/assets/xtatura-logo-transparent.png">
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/allura-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('xtatura-site-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-  <link rel="stylesheet" href="/assets/site-tools.css?v=20261223-2327">
+  <link rel="stylesheet" href="/assets/site-tools.css?v=20261225-1438">
   <script defer src="/assets/qrcode-generator.js"></script>
   <script defer src="/assets/site-tools.js?v=20261223-2327"></script>
   <style>
@@ -98,7 +98,7 @@
       body[data-home-menu="true"] .shell { width:min(1180px,calc(100% - 80px)); }
       .home-hero { min-height:620px; padding:84px 0 78px; }
       .editorial-portrait { padding:22px; }
-      .portrait-backdrop { aspect-ratio:1.65; }
+      .portrait-backdrop { aspect-ratio:1/1; }
       .portrait-image { object-position:center 42%; }
       .section-grid { grid-template-columns:.72fr 1.28fr; }
     }
@@ -116,7 +116,7 @@
       .money-bag { width:.9em; height:.9em; }
       .home-lead { max-width:400px; margin:30px auto 0; font-size:15px; line-height:1.7; }
       .editorial-portrait { width:100vw; margin-left:calc((100vw - min(100vw - 30px,560px))/ -2); padding:10px 9px; }
-      .portrait-backdrop { aspect-ratio:1.18; }
+      .portrait-backdrop { aspect-ratio:1/1; }
       .portrait-image { object-position:center 45%; }
       .section { padding:62px 0; }
       .metrics,.projects,.featured-reels { grid-template-columns:1fr; }
@@ -146,7 +146,7 @@
     </header>
     <main>
       <section class="top-reference-image" aria-label="Imagem de Xtatura">
-        <img src="/assets/xtatura-top-reference.jpg" alt="Xtatura sentado num cenário natural ao ar livre." width="2048" height="864" fetchpriority="high">
+        <img data-media-key="home.top" src="/assets/xtatura-top-reference.jpg" alt="Xtatura sentado num cenário natural ao ar livre." width="2048" height="864" fetchpriority="high">
       </section>
       <section class="home-hero" aria-labelledby="headline">
         <div class="headline-wrap">
@@ -159,7 +159,7 @@
           <div class="portrait-parallax">
             <div class="portrait-reveal">
               <div class="portrait-float">
-                <img class="portrait-image" src="/assets/xtatura-editorial-portrait-gradient.jpg" alt="Xtatura, de óculos e camisa preta, diante de um fundo em degradê suave entre tons claros e castanhos." fetchpriority="high" width="1440" height="1213">
+                <img class="portrait-image" data-media-key="home.portrait" src="/assets/xtatura-portrait-paulo.jpg" alt="Xtatura com óculos, um pequeno sorriso e roupa preta." fetchpriority="high" width="1536" height="1536">
               </div>
             </div>
           </div>
@@ -211,7 +211,7 @@
           <p class="label">Contacto</p>
           <h1 id="site-window-contacto-title">Parcerias.</h1>
           <p class="copy">Para parcerias, utilize o contacto existente:</p>
-          <a class="contact-window-link" data-content-key="home.contact.email" href="mailto:x@xtatura.com">x@xtatura.com</a>
+          <a class="contact-window-link" data-content-key="home.contact.email" data-store-email href="mailto:x@xtatura.com">x@xtatura.com</a><p class="copy">Telefone: <a class="contact-window-link" data-store-phone hidden></a></p><p class="copy">WhatsApp: <a class="contact-window-link" data-store-whatsapp hidden></a></p>
         </div>
       </section>
     </section>

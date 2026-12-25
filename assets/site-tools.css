@@ -8,12 +8,12 @@ html[data-theme="light"] body[data-site="sol-express"] {
   --black:#ffffff; --black-2:#f6f5f0; --white:#171717; --muted:#625f58; --line:#dedbd2;
 }
 
-.site-tools { position:fixed; z-index:100; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); flex:none; margin:0; color:var(--white); font-family:inherit; }
+.site-tools { position:fixed; z-index:100; top:50%; left:14px; right:auto; bottom:auto; transform:translateY(-50%); flex:none; margin:0; color:var(--white); font-family:inherit; }
 .site-tools summary { display:flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:0 12px; border:1px solid var(--line); border-radius:999px; background:var(--black-2); color:var(--white); cursor:pointer; font-size:11px; font-weight:750; list-style:none; }
 .site-tools summary::-webkit-details-marker { display:none; }
 .site-tools summary svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .site-tools summary:hover,.site-tools summary:focus-visible { border-color:var(--site-accent); }
-.site-tools-panel { position:absolute; right:0; bottom:calc(100% + 12px); width:min(330px,calc(100vw - 24px)); padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--black-2); color:var(--white); box-shadow:0 14px 36px rgba(0,0,0,.22); }
+.site-tools-panel { position:absolute; top:50%; left:calc(100% + 10px); right:auto; bottom:auto; transform:translateY(-50%); width:min(330px,calc(100vw - 88px)); max-height:min(72svh,620px); overflow-y:auto; padding:12px; border:1px solid var(--line); border-radius:16px; background:var(--black-2); color:var(--white); box-shadow:0 14px 36px rgba(0,0,0,.22); }
 .site-tool-row { display:flex; min-height:48px; align-items:center; gap:10px; padding:7px 8px; color:var(--white); font-size:13px; }
 .site-tool-row + .site-tool-row { border-top:1px solid var(--line); }
 .site-tool-row-label { flex:1; }
@@ -28,7 +28,7 @@ html[data-theme="light"] body[data-site="sol-express"] {
 .site-menu-note,.site-menu-feedback { margin:8px 8px 2px; color:var(--muted); font-size:11px; line-height:1.5; }
 .site-menu-feedback:empty { display:none; }
 body[data-site="sol-express"] header { position:relative; }
-body[data-site="sol-express"] .site-tools { position:fixed; top:auto; right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); margin:0; }
+body[data-site="sol-express"] .site-tools { position:fixed; top:50%; left:14px; right:auto; bottom:auto; transform:translateY(-50%); margin:0; }
 body[data-site="sol-express"] .site-tools summary { background:var(--black-2); }
 
 .site-dialog { width:min(470px,calc(100vw - 24px)); max-width:470px; max-height:min(84vh,760px); overflow:auto; padding:22px; border:1px solid var(--line); border-radius:18px; background:var(--black-2); color:var(--white); font-family:inherit; }
@@ -72,7 +72,6 @@ body[data-site="sol-express"] .site-tools summary { background:var(--black-2); }
 
 /* Homepage Xtatura: navegação editorial integrada no cabeçalho. */
 body[data-home-menu="true"] header .site-tools { margin-left:0; }
-body[data-home-menu="true"] .shell { padding-bottom:96px; }
 body[data-home-menu="true"] .site-reveal.site-revealed { animation-duration:.68s; }
 body[data-home-menu="true"] .site-pop.site-revealed { animation-duration:.55s; }
 body[data-home-menu="true"] .site-tools summary {
@@ -104,7 +103,6 @@ body[data-home-menu="true"] .site-tools-panel .home-menu-group > summary:focus-v
 }
 
 
-body[data-site] { padding-bottom:88px; }
 
 /* Full-page windows opened by the floating navigation. */
 .site-window-layer { position:fixed; z-index:90; inset:0; overflow:auto; background:var(--black); color:var(--white); }
@@ -119,8 +117,8 @@ body[data-site] { padding-bottom:88px; }
 .contact-window-link:hover,.contact-window-link:focus-visible { text-decoration:underline; }
 body[data-site-window-open="true"] { overflow:hidden; }
 @media (max-width:640px) {
-  .site-tools { right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); }
-  body[data-home-menu="true"] .shell { padding-bottom:88px; }
+  .site-tools { top:50%; left:12px; right:auto; bottom:auto; transform:translateY(-50%); }
+  .site-tools-panel { width:min(330px,calc(100vw - 82px)); max-height:70svh; }
   .site-window-content { width:min(100% - 30px,560px); padding-top:100px; }
   .site-window-back { top:16px; left:16px; }
   .site-window-content .featured-reels { grid-template-columns:1fr; }

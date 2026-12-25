@@ -54,6 +54,11 @@ try {
   if (typeof prefs.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(prefs.email)) {
     document.querySelectorAll('[data-store-email]').forEach(link => { link.href = `mailto:${prefs.email}`; link.textContent = prefs.email; });
   }
+  const phone = typeof prefs.phone === 'string' ? prefs.phone.trim() : '';
+  const phoneHref = phone.replace(/[^+\d]/g, '');
+  if (/^\+?\d{6,16}$/.test(phoneHref)) document.querySelectorAll('[data-store-phone]').forEach(link => { link.href = `tel:${phoneHref}`; link.textContent = phone; link.hidden = false; });
+  const whatsappDigits = typeof prefs.whatsapp === 'string' ? prefs.whatsapp.replace(/\D/g, '') : '';
+  if (/^\d{6,16}$/.test(whatsappDigits)) document.querySelectorAll('[data-store-whatsapp]').forEach(link => { link.href = `https://wa.me/${whatsappDigits}`; link.textContent = prefs.whatsapp.trim(); link.target = '_blank'; link.rel = 'noopener noreferrer'; link.hidden = false; });
 } catch (error) {
   // O conteúdo estático existente permanece como fallback se o CMS estiver indisponível.
   console.info('Conteúdo CMS indisponível; a página mantém o conteúdo local.', error?.message || '');
