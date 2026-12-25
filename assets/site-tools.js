@@ -35,7 +35,7 @@
     const menuIcon = isHome
       ? '<span class="home-menu-mark" aria-hidden="true"><i></i><i></i></span>'
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span>';
-    header.insertAdjacentHTML('beforeend', `
+    document.body.insertAdjacentHTML('beforeend', `
       <details class="site-tools">
         <summary aria-label="${isHome ? 'Abrir menu principal' : 'Abrir ferramentas do site'}" title="${isHome ? 'Menu principal' : 'Menu do site'}">
           ${menuIcon}

@@ -87,7 +87,7 @@ body[data-home-menu="true"] .site-tools summary:focus-visible { outline:2px soli
 .home-menu-mark i { display:block; width:29px; height:2px; background:var(--white); }
 .home-menu-mark i + i { width:18px; }
 .home-menu-links { display:grid; gap:2px; margin:0 0 7px; }
-.home-menu-links a,.home-menu-links button { display:flex; min-height:42px; align-items:center; padding:8px 10px; border-radius:9px; color:var(--white); font-size:13px; text-decoration:none; }
+.home-menu-links a,.home-menu-links button { display:flex; min-height:42px; align-items:center; padding:8px 10px; border:0; border-radius:9px; background:transparent; color:var(--white); cursor:pointer; font:inherit; font-size:13px; text-align:left; text-decoration:none; -webkit-appearance:none; appearance:none; }
 .home-menu-links a:hover,.home-menu-links a:focus-visible,.home-menu-links button:hover,.home-menu-links button:focus-visible { background:var(--black); outline:1px solid var(--site-accent); outline-offset:0; }
 .home-menu-group { margin:0; }
 body[data-home-menu="true"] .site-tools-panel .home-menu-group > summary { display:flex; width:auto; min-height:42px; align-items:center; justify-content:flex-start; padding:8px 10px; border:0; border-radius:9px; background:transparent; color:var(--white); cursor:pointer; font-size:13px; font-weight:400; list-style:none; opacity:1; }
