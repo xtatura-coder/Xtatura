@@ -32,6 +32,10 @@
     {
       "src": "associados/**",
       "use": "@vercel/static"
+    },
+    {
+      "src": "admin/**",
+      "use": "@vercel/static"
     }
   ],
   "redirects": [
@@ -47,6 +51,14 @@
     }
   ],
   "routes": [
+    {
+      "src": "/admin/?",
+      "continue": true,
+      "headers": {
+        "cache-control": "private, no-store, max-age=0",
+        "x-robots-tag": "noindex, nofollow, noarchive"
+      }
+    },
     {
       "src": "/(.*)",
       "continue": true,

@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "rm -rf dist && mkdir -p dist && cp index.html manus-routes.json robots.txt sitemap.xml dist/ && cp -R assets dist/assets && mkdir -p dist/associados dist/associados/solexpress dist/associadossolexpress dist/projectos && cp associados/index.html dist/associados/index.html && cp associados/solexpress/index.html dist/associados/solexpress/index.html && cp associadossolexpress/index.html dist/associadossolexpress/index.html && cp projectos/index.html dist/projectos/index.html"
+    "build": "rm -rf dist && mkdir -p dist && cp index.html manus-routes.json robots.txt sitemap.xml dist/ && cp -R assets dist/assets && mkdir -p dist/admin dist/associados dist/associados/solexpress dist/associadossolexpress dist/projectos && cp admin/index.html dist/admin/index.html && cp associados/index.html dist/associados/index.html && cp associados/solexpress/index.html dist/associados/solexpress/index.html && cp associadossolexpress/index.html dist/associadossolexpress/index.html && cp projectos/index.html dist/projectos/index.html"
   }
 }

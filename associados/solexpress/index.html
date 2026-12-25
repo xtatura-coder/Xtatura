@@ -2,89 +2,76 @@
 <html lang="pt">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="Programa de associados Sol Express: revenda de produtos sem armazenar stock.">
-  <meta name="keywords" content="Sol Express, associados, revenda, WhatsApp">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Sol Express">
-  <meta property="og:title" content="Associados Sol Express">
-  <meta property="og:description" content="Conheça o programa de associados Sol Express.">
+  <meta name="description" content="Torna-te Associado SolExpress e começa hoje. Conhece a oferta, o suporte e os próximos passos.">
+  <meta name="keywords" content="Sol Express, associados, Angola, oportunidade, Multicaixa Express">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Sol Express">
+  <meta property="og:title" content="Ganha Dinheiro Com O Teu Telemóvel Em Angola — Sol Express">
+  <meta property="og:description" content="Sem vender nada, sem sair de casa. Torna-te Associado SolExpress e começa hoje.">
   <meta property="og:url" content="https://xtatura.vercel.app/associados/solexpress">
   <meta property="og:image" content="https://xtatura.vercel.app/assets/mascote-sol-express.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Associados Sol Express">
-  <meta name="twitter:description" content="Conheça o programa de associados Sol Express.">
-  <meta name="twitter:image" content="https://xtatura.vercel.app/assets/mascote-sol-express.jpg">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Associados Sol Express">
+  <meta name="twitter:description" content="Torna-te Associado SolExpress e começa hoje.">
   <link rel="canonical" href="https://xtatura.vercel.app/associados/solexpress">
   <link rel="icon" type="image/png" href="/assets/xtatura-logo-transparent.png">
   <title>Associados Sol Express</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('xtatura-site-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
   <link rel="stylesheet" href="/assets/site-tools.css?v=20261223-2327">
-  <script defer src="/assets/qrcode-generator.js"></script>
-  <script defer src="/assets/site-tools.js?v=20261223-2327"></script>
   <style>
-    :root { --black:#050505; --black-2:#101010; --white:#f8f7f2; --muted:#a7a39a; --yellow:#ffc400; --green:#25d366; --line:#292821; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; background:var(--black); color:var(--white); font-family:Arial,Helvetica,sans-serif; }
-    a { color:inherit; }
-    .shell { width:min(980px,calc(100% - 32px)); min-height:100vh; margin:0 auto; display:flex; flex-direction:column; }
-    header { padding:24px 0 18px; text-align:center; }
-    .logo { display:block; width:min(216px,80%); height:auto; margin:0 auto; }
-    .phone { margin:12px 0 0; color:var(--white); font-size:13px; font-weight:800; letter-spacing:.08em; }
-    .back { position:absolute; top:24px; left:20px; color:var(--muted); font-size:11px; text-decoration:none; }
-    main { flex:1; padding:44px 0 70px; }
-    .hero { display:grid; grid-template-columns:1fr .86fr; gap:40px; align-items:center; padding:48px; border:1px solid var(--line); background:var(--black-2); }
-    .eyebrow { display:inline-block; padding:8px 11px; background:var(--yellow); color:var(--black); font-size:10px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:23px 0 17px; font-size:clamp(42px,6vw,70px); line-height:.94; letter-spacing:-.065em; }
-    .intro { max-width:470px; margin:0; color:var(--muted); font-size:16px; line-height:1.6; }
-    .visual { display:flex; align-items:end; justify-content:center; min-height:300px; }
-    .visual img { display:block; width:100%; max-height:350px; object-fit:contain; }
-    .benefits { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
-    .benefit { padding:22px 18px; border:1px solid var(--line); background:var(--black-2); }
-    .number { display:grid; width:27px; height:27px; place-items:center; margin-bottom:14px; border-radius:50%; background:var(--yellow); color:var(--black); font-size:12px; font-weight:900; }
-    .benefit strong { display:block; margin-bottom:7px; font-size:14px; }
-    .benefit p { margin:0; color:var(--muted); font-size:12px; line-height:1.55; }
-    .apply { margin-top:40px; padding:44px 24px 22px; border-top:1px solid var(--line); text-align:center; }
-    .apply h2 { margin:0; font-size:clamp(28px,4vw,44px); letter-spacing:-.05em; }
-    .whatsapp { display:flex; width:fit-content; max-width:100%; min-height:58px; align-items:center; justify-content:center; gap:10px; margin:24px auto 0; padding:0 20px; border-radius:999px; background:var(--green); color:#041b0b; font-size:12px; font-weight:950; text-decoration:none; }
-    .whatsapp svg { width:20px; height:20px; fill:currentColor; }
-    footer { padding:24px 0 28px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; text-align:center; }
-    @media(max-width:760px) {
-      .shell { width:min(100% - 24px,560px); }
-      .back { position:static; display:block; margin:4px 0 14px; text-align:left; }
-      .hero { grid-template-columns:1fr; gap:20px; padding:28px 20px 20px; }
-      .visual { min-height:230px; order:-1; }
-      .visual img { max-height:240px; }
-      .benefits { grid-template-columns:1fr; }
-      main { padding-top:15px; }
-    }
+    :root{--black:#050505;--black-2:#101010;--white:#f8f7f2;--muted:#aaa69c;--yellow:#ffc400;--green:#25d366;--line:#2b2922;--r:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;min-height:100vh;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.shell{width:min(1080px,calc(100% - 36px));margin:0 auto}header{position:relative;display:flex;min-height:86px;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}.logo{display:block;width:min(190px,48vw);height:auto}.back{color:var(--muted);font-size:12px;text-decoration:none}.back:hover{color:var(--yellow)}.phone{color:var(--white);font-size:12px;font-weight:800;letter-spacing:.08em}
+    .hero{position:relative;isolation:isolate;display:grid;min-height:min(690px,calc(100svh - 86px));grid-template-columns:1.08fr .82fr;align-items:center;gap:36px;padding:70px 6.5% 82px;overflow:hidden}.hero::before{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 76% 58%,rgba(255,196,0,.15),transparent 42%),linear-gradient(135deg,#111 0%,#070707 65%);content:""}.eyebrow{display:inline-block;padding:8px 12px;background:var(--yellow);color:#111;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.hero h1{max-width:640px;margin:24px 0 17px;font-size:clamp(44px,7.2vw,78px);line-height:.94;letter-spacing:-.067em}.hero .intro{max-width:480px;margin:0;color:#ccc8bd;font-size:clamp(16px,2vw,20px);line-height:1.6}.cta{display:inline-flex;font-family:inherit;cursor:pointer;min-height:56px;align-items:center;justify-content:center;gap:10px;margin-top:28px;padding:0 24px;border:0;border-radius:999px;background:var(--yellow);color:#111;font-size:12px;font-weight:950;letter-spacing:.045em;text-decoration:none;transition:transform .18s,box-shadow .18s}.cta:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(255,196,0,.2)}.cta:focus-visible{outline:3px solid #fff;outline-offset:3px}.cta:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}.checkout-note{min-height:18px;margin:10px 0 0;color:var(--muted);font-size:11px}.hero-art{display:grid;min-height:300px;place-items:center}.hero-art img{display:block;width:100%;max-height:430px;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(0,0,0,.45))}
+    .section{padding:68px 0;border-top:1px solid var(--line)}.section-head{max-width:680px;margin:0 auto 30px;text-align:center}.section-kicker{margin:0 0 12px;color:var(--yellow);font-size:10px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.section h2{margin:0;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:-.06em}.section-lead{margin:14px auto 0;color:var(--muted);font-size:14px;line-height:1.65}.media-slot{position:relative;display:grid;place-items:center;width:100%;min-height:170px;overflow:hidden;border:1px dashed #514b35;border-radius:var(--r);background:linear-gradient(145deg,#15140f,#0c0c0b);color:var(--muted);text-align:center}.media-slot img,.media-slot video{display:block;width:100%;height:100%;max-height:680px;object-fit:contain;background:#080808}.media-slot video{aspect-ratio:16/9}.flyer-slot{min-height:260px;max-height:600px}.flyer-slot img{max-height:600px}.slot-label{padding:25px}.slot-label strong{display:block;margin-bottom:8px;color:var(--white);font-size:14px}.slot-label span{display:block;font-size:12px;line-height:1.55}.slot-hidden{display:none!important}.screens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.screen-slot{min-height:230px}.proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.proof-slot{min-height:210px}.benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.benefit{display:flex;min-height:128px;gap:15px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--black-2)}.check{display:grid;width:32px;height:32px;flex:none;place-items:center;border-radius:50%;background:var(--yellow);color:#15130b;font-size:16px;font-weight:900}.benefit strong{display:block;margin:2px 0 6px;font-size:15px}.benefit p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.offer{padding:clamp(26px,6vw,48px);border:1px solid #4c421b;border-radius:var(--r);background:radial-gradient(ellipse at 50% 0%,rgba(255,196,0,.12),transparent 58%),#111}.price-old{margin:0;color:var(--muted);font-size:15px}.price-old s{text-decoration-color:#d55}.price{margin:8px 0 0;color:var(--yellow);font-size:clamp(50px,10vw,82px);font-weight:950;line-height:1;letter-spacing:-.07em}.price small{font-size:.35em;letter-spacing:0}.offer-details{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:18px 0 0}.tag{padding:8px 11px;border:1px solid var(--line);border-radius:99px;color:#e8e4d8;font-size:11px}.offer .cta{min-width:min(100%,320px)}.warranty{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:17px;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--black-2)}.warranty-mark{display:grid;width:62px;height:62px;place-items:center;border:2px solid var(--yellow);border-radius:50%;color:var(--yellow);font-size:12px;font-weight:950;text-align:center}.warranty h3{margin:0 0 7px;font-size:18px}.warranty p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.payment-card{padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--black-2);text-align:center}.payment-mark{display:inline-flex;min-height:54px;align-items:center;justify-content:center;padding:0 22px;border-radius:10px;background:#f4f4f4;color:#161616;font-size:14px;font-weight:950;letter-spacing:.05em}.payment-card p{max-width:570px;margin:14px auto 0;color:var(--muted);font-size:12px;line-height:1.6}.faq{display:grid;gap:10px}.faq details{border:1px solid var(--line);border-radius:12px;background:var(--black-2)}.faq summary{padding:17px 19px;cursor:pointer;font-size:13px;font-weight:800}.faq details p{margin:0;padding:0 19px 18px;color:var(--muted);font-size:12px;line-height:1.65}.closing{padding:62px 24px;border:1px solid #554817;border-radius:var(--r);background:linear-gradient(135deg,#17150c,#0c0c0a);text-align:center}.closing h2{max-width:700px;margin:auto}.closing p{color:var(--muted);font-size:14px;line-height:1.6}.whatsapp{display:inline-flex;min-height:48px;align-items:center;justify-content:center;margin:16px 8px 0;padding:0 18px;border:1px solid #316e43;border-radius:999px;background:transparent;color:#81e4a0;font-size:11px;font-weight:850;text-decoration:none}footer{padding:25px 0 36px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center}.notice-line{margin:0;color:#b9b39f;font-size:11px;line-height:1.6}
+    @media(max-width:760px){.shell{width:min(100% - 26px,560px)}header{min-height:72px;flex-wrap:wrap}.phone{display:none}.hero{min-height:auto;grid-template-columns:1fr;gap:2px;padding:42px 8px 42px}.hero h1{max-width:520px;font-size:clamp(43px,12vw,68px)}.hero-art{min-height:190px;order:-1}.hero-art img{width:min(70%,275px);max-height:270px}.section{padding:48px 0}.section-head{margin-bottom:22px}.screens{grid-template-columns:1fr 1fr}.screen-slot{min-height:165px}.proofs{grid-template-columns:1fr}.proof-slot{min-height:180px}.benefits{grid-template-columns:1fr;gap:9px}.benefit{min-height:100px;padding:18px}.flyer-slot{min-height:210px}.offer{padding:28px 19px}.warranty{grid-template-columns:52px 1fr;padding:18px}.warranty-mark{width:50px;height:50px;font-size:10px}.closing{padding:40px 19px}.cta{width:100%;max-width:390px}.whatsapp{width:100%;max-width:390px;margin-inline:0}}
+    @media(max-width:390px){.screens{grid-template-columns:1fr}.screen-slot{min-height:205px}.hero h1{font-size:42px}.section h2{font-size:31px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
   </style>
 </head>
 <body data-site="sol-express">
   <div class="shell">
-    <header>
-      <a class="back" href="/associados">← Associados</a>
-      <img class="logo" src="../../assets/sol-express-logo-official.png" width="216" height="64" alt="Logótipo Sol Express">
-      <p class="phone">+244 934 261 459</p>
-    </header>
+    <header><a class="back" href="/associados">← Associados</a><img class="logo" src="/assets/sol-express-logo-official.png" width="216" height="64" alt="Logótipo Sol Express"><span class="phone">+244 934 261 459</span></header>
     <main>
-      <section class="hero">
-        <div><span class="eyebrow">Associados Sol Express</span><h1>Revenda.<br>Sem stock.</h1><p class="intro">Revenda produtos de lojas parceiras sem comprar ou armazenar stock.</p></div>
-        <div class="visual"><img src="../../assets/mascote-sol-express.jpg" alt="Mascote Heatty da Sol Express"></div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div><span class="eyebrow">Programa de associados · Angola</span><h1 id="hero-title" data-content-key="se.hero.title">Ganha Dinheiro Com O Teu Telemóvel Em Angola</h1><p class="intro" data-content-key="se.hero.subtitle">Sem vender nada, sem sair de casa. Torna-te Associado SolExpress e começa hoje.</p><button class="cta checkout-cta" type="button" disabled data-content-key="se.cta.primary">QUERO SER ASSOCIADO</button><p class="checkout-note" data-checkout-note role="status" aria-live="polite" tabindex="-1">O link de adesão será activado aqui quando for configurado.</p></div>
+        <div class="hero-art"><img src="/assets/mascote-sol-express.jpg" alt="Mascote Heatty da Sol Express" width="500" height="500"></div>
       </section>
-      <section class="benefits">
-        <article class="benefit"><span class="number">1</span><strong>Lojas parceiras</strong><p>Acesso aos seus produtos.</p></article>
-        <article class="benefit"><span class="number">2</span><strong>Sem stock próprio</strong><p>Divulgue antes da compra.</p></article>
-        <article class="benefit"><span class="number">3</span><strong>Escolha de produtos</strong><p>Seleccione os produtos para os seus clientes.</p></article>
+
+      <section class="section" aria-labelledby="offer-intro-title"><div class="section-head"><p class="section-kicker">A oportunidade</p><h2 id="offer-intro-title" data-content-key="se.offer.heading">Uma forma simples de começar</h2><p class="section-lead" data-content-key="se.offer.intro">Conhece o programa e os materiais oficiais antes de aderir. O acesso e os detalhes serão apresentados com clareza.</p></div>
+        <div class="media-slot flyer-slot" data-media-slot="se.flyer"><div class="slot-label"><strong>Flyer promocional SolExpress</strong><span>Espaço reservado para o flyer oficial. Será carregado pelo painel de administração.</span></div><img class="slot-hidden" data-media-key="se.flyer" alt="Flyer promocional oficial Sol Express"></div>
+        <div class="media-slot" data-media-slot="se.video" style="margin-top:14px;aspect-ratio:16/9"><div class="slot-label"><strong>Vídeo principal de apresentação</strong><span>Espaço preparado para o vídeo oficial. Nenhum vídeo de demonstração é utilizado.</span></div><video class="slot-hidden" data-media-key="se.video" controls playsinline preload="metadata" aria-label="Vídeo oficial de apresentação Sol Express"></video></div>
+        <div class="section-head" style="margin:38px auto 18px"><h2 style="font-size:clamp(24px,4vw,34px)" data-content-key="se.screens.heading">Vê como funciona</h2><p class="section-lead">Capturas reais da plataforma, a acrescentar pelo painel.</p></div>
+        <div class="screens"><div class="media-slot screen-slot" data-media-slot="se.screenshot.1"><div class="slot-label"><strong>Captura 1</strong><span>Aguardando imagem real.</span></div><img class="slot-hidden" data-media-key="se.screenshot.1" alt="Captura real da plataforma Sol Express"></div><div class="media-slot screen-slot" data-media-slot="se.screenshot.2"><div class="slot-label"><strong>Captura 2</strong><span>Aguardando imagem real.</span></div><img class="slot-hidden" data-media-key="se.screenshot.2" alt="Captura real da plataforma Sol Express"></div><div class="media-slot screen-slot" data-media-slot="se.screenshot.3"><div class="slot-label"><strong>Captura 3</strong><span>Aguardando imagem real.</span></div><img class="slot-hidden" data-media-key="se.screenshot.3" alt="Captura real da plataforma Sol Express"></div></div>
       </section>
-      <section class="apply">
-        <h2>Comece pela Sol Express.</h2>
-        <a class="whatsapp" href="https://wa.me/244934261459?text=Pretendo%20aderir%20ao%20programa%20de%20associados%20da%20Sol%20Express.%20Solicito%20informa%C3%A7%C3%A3o%20sobre%20os%20pr%C3%B3ximos%20passos." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.08 0C5.55 0 .24 5.31.24 11.84c0 2.09.55 4.13 1.59 5.93L.14 24l6.37-1.67a11.84 11.84 0 0 0 5.57 1.4h.01c6.53 0 11.84-5.31 11.84-11.84 0-3.16-1.23-6.13-3.43-8.39ZM12.1 21.7h-.01a9.83 9.83 0 0 1-5.01-1.37l-.36-.21-3.78.99 1.01-3.68-.23-.38a9.82 9.82 0 0 1-1.5-5.21C2.22 6.4 6.65 1.97 12.1 1.97c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 0 2.9 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.41-1.5-.89-.79-1.5-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.17.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.69.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>FALAR COM A SOL EXPRESS</a>
-      </section>
+
+      <section class="section" aria-labelledby="benefits-title"><div class="section-head"><p class="section-kicker">O que vais receber</p><h2 id="benefits-title">Tudo para começares acompanhado</h2></div><div class="benefits">
+        <article class="benefit"><span class="check" aria-hidden="true">✓</span><div><strong data-content-key="se.benefit.1.title">Acesso à plataforma SolExpress</strong><p data-content-key="se.benefit.1.copy">Consulta os recursos disponibilizados aos associados.</p></div></article>
+        <article class="benefit"><span class="check" aria-hidden="true">✓</span><div><strong data-content-key="se.benefit.2.title">Grupo de suporte no WhatsApp</strong><p data-content-key="se.benefit.2.copy">Acompanha as orientações e coloca as tuas dúvidas.</p></div></article>
+        <article class="benefit"><span class="check" aria-hidden="true">✓</span><div><strong data-content-key="se.benefit.3.title">Formação passo a passo</strong><p data-content-key="se.benefit.3.copy">Aprende a utilizar o programa com instruções claras.</p></div></article>
+        <article class="benefit"><span class="check" aria-hidden="true">✓</span><div><strong data-content-key="se.benefit.4.title">Orientação para começar</strong><p data-content-key="se.benefit.4.copy">Recebe orientação inicial para dares os primeiros passos.</p></div></article>
+      </div></section>
+
+      <section class="section" aria-labelledby="proof-title"><div class="section-head"><p class="section-kicker">Experiências reais</p><h2 id="proof-title" data-content-key="se.proof.heading">Provas sociais</h2><p class="section-lead" data-content-key="se.proof.intro">Comprovativos e testemunhos serão publicados apenas quando forem fornecidos e validados. Não há testemunhos fictícios nesta página.</p></div><div class="proofs"><div class="media-slot proof-slot" data-media-slot="se.proof.1"><div class="slot-label"><strong>Comprovativo real</strong><span>Espaço reservado para material autorizado.</span></div><img class="slot-hidden" data-media-key="se.proof.1" alt="Comprovativo real autorizado de associado Sol Express"></div><div class="media-slot proof-slot" data-media-slot="se.proof.2"><div class="slot-label"><strong>Testemunho real</strong><span>Espaço reservado para testemunho autorizado.</span></div><img class="slot-hidden" data-media-key="se.proof.2" alt="Testemunho real autorizado de associado Sol Express"></div></div></section>
+
+      <section class="section" id="preco" aria-labelledby="price-title"><div class="section-head"><p class="section-kicker">Adesão</p><h2 id="price-title">Começa com uma única adesão</h2></div><div class="offer" style="text-align:center"><p class="price-old">De <s data-content-key="se.price.old">29.900 Kz</s></p><p class="price"><span data-content-key="se.price.current">14.900</span> <small>Kz</small></p><div class="offer-details"><span class="tag" data-content-key="se.price.payment">Pagamento único</span><span class="tag" data-content-key="se.price.access">Acesso imediato</span></div><button class="cta checkout-cta" type="button" disabled data-content-key="se.cta.offer">QUERO SER ASSOCIADO AGORA</button><p class="checkout-note" data-checkout-note role="status" aria-live="polite" tabindex="-1">O checkout existente será ligado aqui pelo painel, sem criar um novo.</p></div></section>
+
+      <section class="section" aria-labelledby="guarantee-title"><div class="warranty"><div class="warranty-mark" aria-hidden="true">7<br>DIAS</div><div><h3 id="guarantee-title" data-content-key="se.guarantee.heading">Garantia de 7 dias</h3><p data-content-key="se.guarantee.copy">A oferta inclui garantia de 7 dias, conforme as condições aplicáveis. Consulta essas condições antes de concluir o pagamento.</p></div></div></section>
+
+      <section class="section" aria-labelledby="payment-title"><div class="section-head"><p class="section-kicker">Pagamento</p><h2 id="payment-title">Pagamento seguro</h2></div><div class="payment-card"><span class="payment-mark">MULTICAIXA EXPRESS</span><p data-content-key="se.payment.copy">O pagamento é feito através do Multicaixa Express no checkout existente. Confirma sempre os dados e o valor antes de autorizar a operação.</p></div></section>
+
+      <section class="section" aria-labelledby="faq-title"><div class="section-head"><p class="section-kicker">Dúvidas</p><h2 id="faq-title">Perguntas frequentes</h2></div><div class="faq">
+        <details><summary>O que é o programa de associados SolExpress?</summary><p>É o programa apresentado nesta página. Os detalhes operacionais e os materiais oficiais serão disponibilizados pela SolExpress após a adesão.</p></details>
+        <details><summary>Preciso de sair de casa ou ter stock?</summary><p>A apresentação da oferta indica que podes começar sem sair de casa e sem vender produtos directamente. Consulta as regras oficiais do programa para conheceres o funcionamento completo.</p></details>
+        <details><summary>Quanto custa a adesão?</summary><p>O preço apresentado é 14.900 Kz, pagamento único, com acesso imediato após confirmação no checkout existente.</p></details>
+        <details><summary>Que meios de pagamento posso utilizar?</summary><p>A oferta indica pagamento seguro através do Multicaixa Express. Os meios efectivamente disponíveis são os que aparecem no checkout existente.</p></details>
+        <details><summary>Como funciona a garantia de 7 dias?</summary><p>A oferta indica garantia de 7 dias. As condições específicas aplicáveis devem ser consultadas antes do pagamento e junto da SolExpress.</p></details>
+        <details><summary>Onde encontro comprovativos e testemunhos?</summary><p>Esta página só apresentará provas sociais reais e autorizadas. Serão acrescentadas através do painel quando forem fornecidas.</p></details>
+      </div></section>
+
+      <section class="section"><div class="closing"><p class="section-kicker">O próximo passo</p><h2 data-content-key="se.final.heading">Queres começar como Associado SolExpress?</h2><p data-content-key="se.final.copy">Acede ao checkout existente para consultar as condições e concluir a adesão.</p><button class="cta checkout-cta" type="button" disabled data-content-key="se.cta.final">QUERO SER ASSOCIADO AGORA</button><p class="checkout-note" data-checkout-note role="status" aria-live="polite" tabindex="-1">O link de checkout ainda não foi configurado.</p><a class="whatsapp" href="https://wa.me/244934261459?text=Pretendo%20saber%20mais%20sobre%20o%20programa%20de%20associados%20Sol%20Express." target="_blank" rel="noopener noreferrer">Falar com a Sol Express no WhatsApp</a></div></section>
     </main>
-    <footer>© Sol Express</footer>
+    <footer>© Sol Express · <span>Conteúdo sujeito às condições oficiais da oferta.</span></footer>
   </div>
-  <script type="module" src="../../assets/supabase-client.js"></script>
+  <script type="module" src="/assets/solexpress-funnel.js"></script>
 </body>
 </html>
